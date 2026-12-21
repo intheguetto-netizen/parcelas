@@ -222,7 +222,21 @@ async def t_feria(b):
     check(not await page.is_visible("#feriaBox"), "sin ?feria el menú es el normal")
     await ctx.close()
 
-TESTS = [t_input, t_tuto_music, t_gfx, t_classes, t_feria]
+async def t_i18n(b):
+    ctx, page, errs = await new_page(b, lang="en-US", vp={"width": 390, "height": 844})
+    miss = await page.evaluate("[Object.keys(T.es).filter(k=>!(k in T.en)),Object.keys(T.en).filter(k=>!(k in T.es))]")
+    check(not miss[0] and not miss[1], f"idiomas: mismas claves en español e inglés {miss}")
+    used = await page.evaluate("""(()=>{const src=[...document.scripts].map(s=>s.textContent).join("\\n");const ks=new Set([...src.matchAll(/\\bt\\("([a-zA-Z_0-9]+)"/g)].map(m=>m[1]));
+      document.querySelectorAll("[data-t],[data-tl]").forEach(e=>ks.add(e.dataset.t||e.dataset.tl));return [...ks].filter(k=>!k.endsWith("_")&&!(k in T.es))})()""")
+    check(not used, f"idiomas: todas las claves usadas existen {used}")
+    check(await page.evaluate("document.title.startsWith('Array Acres')"), "idiomas: en inglés el título es Array Acres")
+    await shot(page, "movil-menu-en")
+    await page.click("#who button:has-text(\"Play without a name\")"); await page.click("#playBtn"); await page.wait_for_timeout(3000)
+    await shot(page, "movil-nivel-en")
+    check(not errs, f"idiomas: sin errores {errs[:3]}")
+    await ctx.close()
+
+TESTS = [t_input, t_tuto_music, t_gfx, t_classes, t_feria, t_i18n]
 
 async def main():
     only = sys.argv[1:]

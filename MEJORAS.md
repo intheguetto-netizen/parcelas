@@ -6,11 +6,30 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 **Esfuerzo:** 🟢 una tarde · 🟡 un par de sesiones · 🔴 un proyecto de varios días.
 
+## Estado (20 de diciembre de 2026): ✅ todas aplicadas
+
+| # | Mejora | Estado |
+|---|---|---|
+| 1 | Marcar parcelas sin arrastrar | ✅ Toca y toca, teclado completo y, además, pellizco para hacer zoom |
+| 2 | Clases y maestros | ✅ Igual que ¡Que Quepa!, con «números difíciles» por alumno |
+| 3 | Hoja para maestros | ✅ `docs/maestros.html` y `docs/maestros.pdf` (español e inglés), enlazada desde el menú |
+| 4 | Gráficos ligeros | ✅ Automático, con botón en el menú; en la granja más grande, de 1456 a 438 llamadas de dibujo |
+| 5 | Modo feria | ✅ `?feria` en la dirección |
+| 6 | Página con todos los juegos | ✅ En `hub/`; ya se ve en /parcelas/hub/. Falta crear el repositorio `intheguetto-netizen.github.io` para la dirección corta |
+| 7 | Tutorial animado | ✅ |
+| 8 | Música de fondo | ✅ |
+| 9 | Álbum completo | ✅ La campaña cubre las 93 formaciones |
+| 10 | Errores que enseñan | ✅ |
+| 11 | Zoom y vuelta | ✅ La vuelta es de 180° (ver abajo) |
+| 12 | Licencia | ✅ CC BY-NC 4.0 |
+
+Todo está cubierto por `tests/features.py`. Falta probarlo en los Chromebooks de clase.
+
 ---
 
 ## Parte 1 · Para la presentación en CUE SF
 
-### 1. Marcar parcelas sin arrastrar 🟡
+### 1. Marcar parcelas sin arrastrar 🟡 ✅
 
 **Qué es.** Ahora la única forma de hacer una parcela es arrastrar el ratón de una esquina a la otra. Propongo dos formas más:
 
@@ -25,7 +44,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 2. Clases y maestros, como en los otros juegos 🔴
+### 2. Clases y maestros, como en los otros juegos 🔴 ✅
 
 **Qué es.** El mismo sistema que ya tienen Samurai Pizza, ¡Que Quepa! y Multiplication Dash:
 
@@ -47,7 +66,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 3. Hoja para maestros con los estándares Common Core 🟢
+### 3. Hoja para maestros con los estándares Common Core 🟢 ✅
 
 **Qué es.** Una página en español y en inglés (`docs/maestros.md` y un PDF para imprimir) con qué trabaja el juego, cómo usarlo en 20 minutos de clase y preguntas para comentar después.
 
@@ -66,7 +85,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 4. Gráficos ligeros automáticos 🟡
+### 4. Gráficos ligeros automáticos 🟡 ✅
 
 **Qué es.** Si el juego detecta que va lento, baja la calidad por sí solo, y también se puede bajar a mano con un botón.
 
@@ -83,7 +102,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 5. Modo feria para la mesa del festival 🟢
+### 5. Modo feria para la mesa del festival 🟢 ✅
 
 **Qué es.** Un modo para el puesto de CUE:
 
@@ -98,11 +117,13 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 6. Una página con todos tus juegos 🟢
+### 6. Una página con todos tus juegos 🟢 ✅
 
 **Qué es.** Una página de inicio con los cinco juegos (Samurai Pizza, Pollo Delivery, Multiplication Dash, ¡Que Quepa! y Parcelas). Cada uno tendría una captura, la materia que trabaja, el curso y un botón de «Jugar».
 
 **Por qué.** En CUE das **una sola dirección** y un solo QR en lugar de cinco. Además, deja claro que es una colección de un mismo maestro, pensada para Chromebooks.
+
+**Cómo quedó:** la página está en `hub/index.html` y ya funciona en https://intheguetto-netizen.github.io/parcelas/hub/. Los pasos para moverla a la dirección corta están en `hub/LEEME.md`.
 
 **Cómo lo haría.** Un repositorio nuevo llamado `intheguetto-netizen.github.io`, que GitHub publica en `https://intheguetto-netizen.github.io/`. Lo tienes que crear tú en GitHub, porque desde aquí no puedo crear repositorios. Pollo Delivery solo aparecería cuando tengas el permiso de la familia de Lorenzo.
 
@@ -110,7 +131,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ## Parte 2 · Para dejar el juego más pulido
 
-### 7. Tutorial animado en el primer nivel 🟡
+### 7. Tutorial animado en el primer nivel 🟡 ✅
 
 **Qué es.** En el nivel 1, una mano animada arrastra la primera parcela por el niño (o hace toque y toque, si la mejora 1 ya está hecha) mientras la etiqueta va diciendo «1 fila × 2… 2 filas × 2 = 4 ✓». Después la mano señala otro cartel y espera. No hace falta leer.
 
@@ -120,7 +141,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 8. Música de fondo suave 🟢
+### 8. Música de fondo suave 🟢 ✅
 
 **Qué es.** Una melodía tranquila de granja (ukelele, xilófono y percusión suave), hecha con código como los sonidos que ya tiene. Cada mundo tendría su variación, y habría un botón aparte para apagarla sin quitar los efectos.
 
@@ -130,7 +151,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 9. Completar el álbum (4 × 12 y 12 × 4) 🟢
+### 9. Completar el álbum (4 × 12 y 12 × 4) 🟢 ✅
 
 **Qué es.** Según el resumen técnico, el álbum tiene 93 casillas, pero la campaña solo consigue 91. Ningún nivel pide **4 × 12** ni **12 × 4**, así que un alumno que lo juegue todo nunca puede completar el álbum.
 
@@ -140,7 +161,7 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 ---
 
-### 10. Errores que enseñan 🟡
+### 10. Errores que enseñan 🟡 ✅
 
 **Qué es.** Ahora, cuando una parcela no cuadra, sale un aviso de texto («2 × 4 = 8, faltan 2») y la parcela se pone roja. Propongo que el error se vea en el propio tablero:
 
@@ -150,17 +171,21 @@ Estado de partida (diciembre de 2026): el juego está publicado en GitHub Pages,
 
 **Por qué.** El error pasa a ser una pista visual de la multiplicación y no solo una «X roja». Es justo la idea de los arrays: ver qué fila incompleta falta.
 
+**Cómo quedó:** si faltan casillas, brota una plantita por casilla y un letrero dice «6 / 8». Si sobran, las plantas que pasan del número se marchitan, así se cuentan las que sobran. Si hay dos carteles dentro, los carteles saltan, y sin cartel sale un «?».
+
 **Cómo lo haría.** Se apoya en `judge()`, que ya sabe qué ha pasado (`short`, `over`, `many`, `noNum`). Solo falta dibujarlo en `makePlot()` con piezas que se desvanecen al cabo de un par de segundos.
 
 ---
 
-### 11. Zoom y giro de la cámara 🟡
+### 11. Zoom y giro de la cámara 🟡 ✅
 
 **Qué es.** Rueda del ratón o pellizco para acercar, y dos botones para girar la granja 90°.
 
 **Por qué.** En los tableros grandes las casillas salen pequeñas en una pantalla de Chromebook, y algunos carteles pueden quedar tapados por los árboles o los tractores.
 
-**Cómo lo haría.** La cámara ya es ortográfica y se ajusta en `fit()`. Habría que añadirle un factor de zoom y un ángulo (`yaw`). La entrada por raycasting ya funciona con cualquier ángulo. Los textos «filas» y «columnas» tienen que seguir teniendo sentido al girar: como mucho se puede girar 90°, o bien recalcular cuál es la fila según el ángulo.
+**Cómo lo haría.** La cámara ya es ortográfica y se ajusta en `fit()`. Habría que añadirle un factor de zoom y un ángulo (`yaw`). La entrada por raycasting ya funciona con cualquier ángulo. Los textos «filas» y «columnas» tienen que seguir teniendo sentido al girar.
+
+**Cómo quedó:** el botón da **media vuelta (180°)** en lugar de 90°. Así las filas siguen viéndose como filas y 3 × 4 no se convierte en 4 × 3 a mitad de partida, algo que confundiría el álbum. Con la vuelta se ven los carteles y las parcelas desde el otro lado. El zoom funciona con los botones + y −, la rueda del ratón, el pellizco y las teclas + y −.
 
 ---
 

@@ -15,18 +15,25 @@ Abre `index.html` en el navegador, o la versión publicada en GitHub Pages: **ht
 - Al tocar un cartel salen sus pares de factores (los que no caben aparecen tachados).
 - Estrellas por nivel, granero con todo lo cosechado y un **álbum** con la tabla 12 × 12 de formaciones: 3 × 4 y 4 × 3 cuentan como distintas.
 - 11 cultivos, 8 animales que van llegando a la granja, granjeros y tractores con los que se puede interactuar.
-- Español e inglés (EE. UU.). Ratón, táctil y teclado (Z deshacer, H pista, Esc menú).
+- Se marca una parcela arrastrando, tocando una esquina y luego la otra, o solo con el teclado (flechas, Espacio, Supr, Tab).
+- Los errores enseñan: las plantas que sobran se marchitan y un letrero dice «6 / 8».
+- Tutorial animado sin texto, música de granja (se puede apagar), zoom y media vuelta de la granja.
+- Gráficos ligeros automáticos para Chromebooks lentos.
+- Español e inglés (EE. UU.).
 
 *75 levels in 5 worlds; every farm has exactly one solution; tap a sign to see its factor pairs; stars, a barn and an album of all 12 × 12 arrays; animals, farmers and tractors to poke; Spanish and US English.*
 
 ## Para maestros / For teachers
 
-- Funciona en Chromebooks con Chrome. No hace falta instalar nada ni crear cuentas.
-- El progreso (estrellas, álbum y granero) se guarda **solo en ese navegador**. Si el alumno cambia de Chromebook, empieza de cero.
+- **Guía para maestros** con estándares Common Core (3.OA.A.1, 3.OA.B.5, 3.MD.C.7, 4.OA.B.4), una sesión de 20 minutos y preguntas para comentar: [`docs/maestros.html`](docs/maestros.html) · [PDF](docs/maestros.pdf).
+- **Clases**, igual que en Samurai Pizza y ¡Que Quepa!: en el menú, «Maestros» → crea tu cuenta y una clase (código de 4 letras). Los alumnos entran con 3 letras y el código, y entregan su progreso por Google Classroom desde «Mi clase». En tu panel ves niveles, estrellas, álbum, pistas, fallos y los **números difíciles** de cada alumno, y puedes descargar un CSV.
+- **Modo feria** para presentaciones: añade `?feria` a la dirección. Es un reto de 3 granjas contra el reloj, con marcador del día, QR y vuelta al inicio tras 60 s sin tocar nada.
+- Funciona en Chromebooks con Chrome. No hace falta instalar nada.
+- El progreso se guarda en ese navegador. Para cambiar de Chromebook, el alumno entrega su archivo y lo carga en el otro.
 - Sin internet funciona todo menos las fuentes, que se sustituyen por las del sistema.
 - Si el ordenador no puede mostrar 3D (WebGL desactivado), el juego muestra un aviso con qué hacer.
 
-*Works on Chromebooks in Chrome, with nothing to install and no accounts. Progress stays in that browser only. Works offline except for the web fonts. If the device can't show 3D, the game explains what to do.*
+*Teacher guide with Common Core standards in `docs/`. Classes like the author's other games: students log in with 3 letters and a class code and hand in a progress file via Google Classroom; the teacher panel shows each student's levels, stars, album, hints, misses and tricky numbers. Add `?feria` to the address for a fair/booth mode. Works on Chromebooks in Chrome, with nothing to install. Progress stays in that browser; a progress file moves it to another device. Works offline except for the web fonts. If the device can't show 3D, the game explains what to do.*
 
 ## Privacidad / Privacy
 
@@ -39,9 +46,10 @@ El juego no envía datos a ningún servidor. La única petición externa son las
 ```bash
 pip install playwright
 CHROME=/usr/bin/google-chrome python3 tests/smoke.py
+CHROME=/usr/bin/google-chrome python3 tests/features.py
 ```
 
-Todo el juego está en `index.html`. Los detalles técnicos están en [`CLAUDE.md`](CLAUDE.md). `vendor/three.min.js` es [three.js](https://threejs.org) r128 (licencia MIT). En `extras/` está el primer prototipo, Arraybán.
+Todo el juego está en `index.html`. Los detalles técnicos están en [`CLAUDE.md`](CLAUDE.md). `vendor/three.min.js` es [three.js](https://threejs.org) r128 (licencia MIT). En `extras/` está el primer prototipo, Arraybán. En `hub/` está la página con todos los juegos y en `tools/qr.py` un generador de QR sin dependencias.
 
 ## Mejoras / Roadmap
 
