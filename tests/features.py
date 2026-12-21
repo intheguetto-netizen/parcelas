@@ -112,7 +112,32 @@ async def t_tuto_music(b):
     check(not errs, f"sin errores de JavaScript {errs[:3]}")
     await ctx.close()
 
-TESTS = [t_input, t_tuto_music]
+CALLS = """(()=>{renderer.info.autoReset=false;renderer.info.reset();renderer.render(scene,camera);const c=renderer.info.render.calls;renderer.info.autoReset=true;return c;})()"""
+
+async def t_gfx(b):
+    out = {}
+    for mode in ["hi", "lo"]:
+        ctx, page, errs = await new_page(b, storage=[["acres-gfx", json.dumps(mode)], ["acres-tuto", "true"]])
+        await start_level(page, 4, 14)
+        empty = await page.evaluate(CALLS)
+        await page.evaluate("S.rects.slice(0,-1).forEach(R=>place({...R}))"); await page.wait_for_timeout(14000)
+        full = await page.evaluate(CALLS)
+        out[mode] = (empty, full)
+        check(not errs, f"gráficos {mode}: sin errores {errs[:2]}")
+        await shot(page, f"hacienda-{mode}")
+        await ctx.close()
+    print(f"    llamadas de dibujo, Hacienda 15 vacía/casi llena: bonitos {out['hi']}, ligeros {out['lo']}")
+    check(out["hi"][0] < 600, "paisaje junto: pocas llamadas de dibujo con la granja vacía")
+    check(out["lo"][1] < out["hi"][1] / 3, "ligeros: las plantas se juntan al crecer")
+    # modo automático: en este navegador sin GPU va lento y debe pasar a ligeros solo
+    ctx, page, errs = await new_page(b, storage=[["acres-tuto", "true"]])
+    await start_level(page, 2, 0); await page.wait_for_timeout(16000)
+    check(await page.evaluate("LITE&&gfx==='auto'"), "automático: si va lento pasa a gráficos ligeros")
+    await page.evaluate("openMenu()"); await page.click("#gfxBtn")
+    check(await page.evaluate("gfx==='hi'&&localStorage.getItem('acres-gfx')==='\"hi\"'"), "menú: el botón de gráficos cambia y se recuerda")
+    await ctx.close()
+
+TESTS = [t_input, t_tuto_music, t_gfx]
 
 async def main():
     only = sys.argv[1:]

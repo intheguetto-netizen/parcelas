@@ -135,7 +135,7 @@ body.demo .view{visibility:hidden}
   text-shadow:0 5px 0 var(--green-d),0 10px 0 rgba(43,35,32,.25);-webkit-text-stroke:3px var(--green-d);paint-order:stroke fill;margin:0}
 .logo small{display:block;font-size:.3em;-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(43,35,32,.3);letter-spacing:.06em;margin-top:10px}
 .panel{background:var(--paper);border-radius:22px;box-shadow:0 8px 0 rgba(43,35,32,.2);padding:18px;display:grid;gap:14px;width:100%}
-.langs{display:flex;gap:6px;justify-content:center}
+.langs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .langs .chunk[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
 .diffs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 @media (max-width:620px){.diffs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvls{grid-template-columns:repeat(5,minmax(0,1fr))}.lvbtn{width:auto}}
@@ -221,7 +221,7 @@ body.demo .view{visibility:hidden}
   <div class="menu-card">
     <h1 class="logo" id="logo"></h1>
     <div class="panel">
-      <div class="langs"><button class="chunk" data-lang="es">Español</button><button class="chunk" data-lang="en">English (US)</button></div>
+      <div class="langs"><button class="chunk" data-lang="es">Español</button><button class="chunk" data-lang="en">English (US)</button><button class="chunk" id="gfxBtn"></button></div>
       <div class="diffs" id="diffs"></div>
       <div class="wprog" id="wprog"></div>
       <div class="lvls" id="lvls"></div>
@@ -324,7 +324,7 @@ function generate(W,H,maxA,seed){
 
 /* ---------------- textos ---------------- */
 const T={
- es:{musicOn:"Poner música",musicOff:"Quitar música",howBtn:"Cómo se juega",tapTip:"Truco: también puedes tocar una esquina y luego la esquina opuesta.",pickTip:"Ahora toca la esquina opuesta",zoomIn:"Acercar",zoomOut:"Alejar",turnFarm:"Dar la vuelta a la granja",foot:"Tu progreso se guarda solo en este navegador. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Código del juego</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.es\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Parcelas",logoSub:"el huerto de las multiplicaciones",play:"Jugar",resume:"Seguir jugando",undo:"Deshacer",hint:"Pista",clear:"Vaciar",newFarm:"Otro huerto",
+ es:{gfx:"Gráficos",gfx_auto:"automático",gfx_hi:"bonitos",gfx_lo:"ligeros",gfxAuto:"He puesto los gráficos ligeros para que el juego vaya más fluido.",musicOn:"Poner música",musicOff:"Quitar música",howBtn:"Cómo se juega",tapTip:"Truco: también puedes tocar una esquina y luego la esquina opuesta.",pickTip:"Ahora toca la esquina opuesta",zoomIn:"Acercar",zoomOut:"Alejar",turnFarm:"Dar la vuelta a la granja",foot:"Tu progreso se guarda solo en este navegador. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Código del juego</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.es\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Parcelas",logoSub:"el huerto de las multiplicaciones",play:"Jugar",resume:"Seguir jugando",undo:"Deshacer",hint:"Pista",clear:"Vaciar",newFarm:"Otro huerto",
   hintTitle:"Pista",mathTitle:"Cuentas del huerto",controls:"Arrastra sobre la tierra, o toca una esquina y luego la opuesta, para marcar una parcela. Toca una parcela para quitarla y un cartel para ver sus factores. Teclado: flechas y Espacio marcan, Supr quita, Tab va de cartel en cartel, + y − hacen zoom, G da la vuelta.",
   how1t:"1. Mira el cartel",how1:"Cada número dice cuántas plantas lleva su parcela.",
   how2t:"2. Marca la parcela",how2:"Arrastra un rectángulo: filas × columnas = el número del cartel.",
@@ -349,7 +349,7 @@ const T={
   says:{chicken:"¡cocorocó!",duck:"¡cuac cuac!",rabbit:"*snif snif*",pig:"¡oinc oinc!",kitten:"¡miau!",dog:"¡guau guau!",sheep:"¡beee!",horse:"¡iiijiii!"},
   newFriend:"¡Nuevo vecino en la granja: {a}!",friendsTitle:"Vecinos de la granja",
   crops:[["zanahoria","zanahorias"],["tomate","tomates"],["mazorca","mazorcas"],["calabaza","calabazas"],["berenjena","berenjenas"],["fresa","fresas"],["girasol","girasoles"],["col","coles"],["pimiento","pimientos"],["sandía","sandías"],["lechuga","lechugas"]]},
- en:{musicOn:"Music on",musicOff:"Music off",howBtn:"How to play",tapTip:"Tip: you can also tap one corner and then the opposite corner.",pickTip:"Now tap the opposite corner",zoomIn:"Zoom in",zoomOut:"Zoom out",turnFarm:"Turn the farm around",foot:"Your progress is saved only in this browser. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Game code</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Array Acres",logoSub:"the multiplication farm",play:"Play",resume:"Keep playing",undo:"Undo",hint:"Hint",clear:"Clear",newFarm:"New farm",
+ en:{gfx:"Graphics",gfx_auto:"auto",gfx_hi:"fancy",gfx_lo:"light",gfxAuto:"Switched to light graphics so the game runs more smoothly.",musicOn:"Music on",musicOff:"Music off",howBtn:"How to play",tapTip:"Tip: you can also tap one corner and then the opposite corner.",pickTip:"Now tap the opposite corner",zoomIn:"Zoom in",zoomOut:"Zoom out",turnFarm:"Turn the farm around",foot:"Your progress is saved only in this browser. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Game code</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Array Acres",logoSub:"the multiplication farm",play:"Play",resume:"Keep playing",undo:"Undo",hint:"Hint",clear:"Clear",newFarm:"New farm",
   hintTitle:"Hint",mathTitle:"Farm math",controls:"Drag across the soil, or tap one corner and then the opposite one, to mark a plot. Tap a plot to remove it and a sign to see its factors. Keyboard: arrows and Space mark, Delete removes, Tab jumps between signs, + and − zoom, G turns the farm.",
   how1t:"1. Read the sign",how1:"Each number tells how many plants go in its plot.",
   how2t:"2. Mark the plot",how2:"Drag a rectangle: rows × columns = the number on the sign.",
@@ -452,32 +452,35 @@ const wx=i=>i-S.W/2+.5, wz=j=>j-S.H/2+.5;
 function rngF(seed){return rng(seed);}
 
 function buildWorld(){
-  if(world){scene.remove(world);}
+  if(world){scene.remove(world);disposeMerged(world);}
   world=new THREE.Group(); scene.add(world);
+  const deco=new THREE.Group(); world.add(deco); // piezas fijas: se juntan en pocas mallas al final
   const W=S.W,H=S.H,m=M_, IW=W+2*m, IH=H+2*m;
   // isla
-  bx(world,IW,1.0,IH,0x9A6436,0,-1.24,0,{recv:true});
-  bx(world,IW+.02,.08,IH+.02,0x7B4B24,0,-.62,0,{shadow:false});
+  bx(deco,IW,1.0,IH,0x9A6436,0,-1.24,0,{recv:true});
+  bx(deco,IW+.02,.08,IH+.02,0x7B4B24,0,-.62,0,{shadow:false});
   const grass=0x7BCB4E;
-  bx(world,IW,.3,m,grass,0,-.24,-(H/2+m/2),{recv:true,shadow:false});
-  bx(world,IW,.3,m,grass,0,-.24,(H/2+m/2),{recv:true,shadow:false});
-  bx(world,m,.3,H,grass,-(W/2+m/2),-.24,0,{recv:true,shadow:false});
-  bx(world,m,.3,H,grass,(W/2+m/2),-.24,0,{recv:true,shadow:false});
+  bx(deco,IW,.3,m,grass,0,-.24,-(H/2+m/2),{recv:true,shadow:false});
+  bx(deco,IW,.3,m,grass,0,-.24,(H/2+m/2),{recv:true,shadow:false});
+  bx(deco,m,.3,H,grass,-(W/2+m/2),-.24,0,{recv:true,shadow:false});
+  bx(deco,m,.3,H,grass,(W/2+m/2),-.24,0,{recv:true,shadow:false});
   // espuma
   const r=rngF(S.seed+5);
-  for(let i=0;i<Math.round((IW+IH)*0.9);i++){const side=r()*4|0;let x,z;const a=r();
+  for(let i=0;i<Math.round((IW+IH)*(LITE?.3:.9));i++){const side=r()*4|0;let x,z;const a=r();
     if(side<2){x=(a-.5)*IW;z=(side?1:-1)*(IH/2+.25+r()*.4);}else{z=(a-.5)*IH;x=(side===2?1:-1)*(IW/2+.25+r()*.4);}
-    bx(world,.3+r()*.5,.08,.3+r()*.3,0xE8F7FF,x,-.9,z,{shadow:false});}
+    bx(deco,.3+r()*.5,.08,.3+r()*.3,0xE8F7FF,x,-.9,z,{shadow:false});}
   // bancal: casillas
-  S.tiles=[];
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const tile=bx(world,.96,.3,.96,0xB88453,wx(i),-.3,wz(j),{recv:true,shadow:false});S.tiles.push(tile);}
+  // casillas: una sola malla instanciada; el color de cada casilla cambia con las parcelas (refresh)
+  const tm=new THREE.InstancedMesh(G(.96,.3,.96,true),new THREE.MeshLambertMaterial({color:0xFFFFFF}),W*H);tm.receiveShadow=true;
+  const mm=new THREE.Matrix4();for(let j=0;j<H;j++)for(let i=0;i<W;i++){mm.makeTranslation(wx(i),-.3,wz(j));tm.setMatrixAt(j*W+i,mm);tm.setColorAt(j*W+i,new THREE.Color(0xB88453));}
+  world.add(tm);S.tiles=tm;
   // decoración
   const occ=new Set(); const key=(i,j)=>i+","+j;
   for(let i=-m;i<W+m;i++)for(let j=-m;j<H+m;j++){ if(i>=-2&&i<=W+1&&j>=-2&&j<=H+1) occ.add(key(i,j)+"f"); }
   // camino de tierra para los tractores
-  for(let i=-2;i<=W+1;i++)for(let j=-2;j<=H+1;j++){if(i===-2||i===W+1||j===-2||j===H+1)bx(world,1.001,.03,1.001,(i+j)%2?0xD9B47E:0xD2AC74,wx(i),.06,wz(j),{recv:true,shadow:false});}
+  for(let i=-2;i<=W+1;i++)for(let j=-2;j<=H+1;j++){if(i===-2||i===W+1||j===-2||j===H+1)bx(deco,1.001,.03,1.001,(i+j)%2?0xD9B47E:0xD2AC74,wx(i),.06,wz(j),{recv:true,shadow:false});}
   // granero
-  const barn=new THREE.Group(); barn.position.set(wx(-3.5),.06,wz(-3.5)); world.add(barn);
+  const barn=new THREE.Group(); barn.position.set(wx(-3.5),.06,wz(-3.5)); deco.add(barn);
   bx(barn,1.6,1.0,1.4,0xD8433A,0,0,0);bx(barn,1.64,.08,1.44,0xFFFFFF,0,.98,0);
   bx(barn,1.8,.22,1.6,0x8C2F28,0,1.06,0);bx(barn,1.8,.22,1.05,0x8C2F28,0,1.28,0);bx(barn,1.8,.22,.5,0x8C2F28,0,1.5,0);
   bx(barn,.6,.7,.04,0xFFFFFF,0,0,.71,{base:true});bx(barn,.5,.62,.05,0x9E352D,0,0,.72);
@@ -486,19 +489,21 @@ function buildWorld(){
   for(let i=-m;i<W+m;i++)for(let j=-m;j<H+m;j++){
     if(occ.has(key(i,j))||occ.has(key(i,j)+"f")) continue;
     const v=r(), x=wx(i)+(r()-.5)*.3, z=wz(j)+(r()-.5)*.3, y=.06;
-    if(v<.16){occ.add(key(i,j)); const tr=new THREE.Group(); tr.position.set(x,y,z); world.add(tr);
+    if(v<.16){occ.add(key(i,j)); const tr=new THREE.Group(); tr.position.set(x,y,z); deco.add(tr);
       if(r()<.5){bx(tr,.18,.4,.18,0x7A4A26,0,0,0);const gc=[0x3FA34D,0x4DB85A,0x2F8A40][r()*3|0];bx(tr,.72,.5,.72,gc,0,.4,0);bx(tr,.5,.35,.5,gc,0,.9,0);}
       else{bx(tr,.16,.3,.16,0x7A4A26,0,0,0);bx(tr,.7,.35,.7,0x2E7D3A,0,.3,0);bx(tr,.5,.35,.5,0x2E7D3A,0,.65,0);bx(tr,.28,.35,.28,0x2E7D3A,0,1.0,0);}}
-    else if(v<.22){occ.add(key(i,j));bx(world,.4+r()*.2,.22,.35+r()*.2,0x9EA7AD,x,y,z,{ry:r()});bx(world,.22,.12,.2,0xB9C1C6,x+.05,y+.2,z,{ry:r()});}
-    else if(v<.34){const c=[0xFFFFFF,0xFFD84D,0xFF7FA8,0xB08CFF][r()*4|0];bx(world,.04,.14,.04,0x3E9C45,x,y,z);bx(world,.1,.08,.1,c,x,y+.14,z);}
-    else if(v<.46){bx(world,.14,.1,.1,0x92D860,x,y,z,{ry:r()});}
+    else if(v<.22){occ.add(key(i,j));bx(deco,.4+r()*.2,.22,.35+r()*.2,0x9EA7AD,x,y,z,{ry:r()});bx(deco,.22,.12,.2,0xB9C1C6,x+.05,y+.2,z,{ry:r()});}
+    else if(LITE&&v<.46){}
+    else if(v<.34){const c=[0xFFFFFF,0xFFD84D,0xFF7FA8,0xB08CFF][r()*4|0];bx(deco,.04,.14,.04,0x3E9C45,x,y,z);bx(deco,.1,.08,.1,c,x,y+.14,z);}
+    else if(v<.46){bx(deco,.14,.1,.1,0x92D860,x,y,z,{ry:r()});}
   }
   // valla alrededor del bancal
   const fence=0xF5EBD8;
-  for(let i=-1;i<=W;i++){for(const j of [-1,H]){bx(world,.08,.36,.08,fence,wx(i),.06,wz(j)+(j<0?.35:-.35));}}
-  for(let j=0;j<H;j++){for(const i of [-1,W]){bx(world,.08,.36,.08,fence,wx(i)+(i<0?.35:-.35),.06,wz(j));}}
-  bx(world,W+1.4,.06,.05,fence,0,.26,-(H/2+.15));bx(world,W+1.4,.06,.05,fence,0,.26,(H/2+.15));
-  bx(world,.05,.06,H+1.4,fence,-(W/2+.15),.26,0);bx(world,.05,.06,H+1.4,fence,(W/2+.15),.26,0);
+  for(let i=-1;i<=W;i++){for(const j of [-1,H]){bx(deco,.08,.36,.08,fence,wx(i),.06,wz(j)+(j<0?.35:-.35));}}
+  for(let j=0;j<H;j++){for(const i of [-1,W]){bx(deco,.08,.36,.08,fence,wx(i)+(i<0?.35:-.35),.06,wz(j));}}
+  bx(deco,W+1.4,.06,.05,fence,0,.26,-(H/2+.15));bx(deco,W+1.4,.06,.05,fence,0,.26,(H/2+.15));
+  bx(deco,.05,.06,H+1.4,fence,-(W/2+.15),.26,0);bx(deco,.05,.06,H+1.4,fence,(W/2+.15),.26,0);
+  mergeStatic(deco);
   // animales
   S.chickens=[]; S.animalCells=new Set();
   const free=[];for(let i=-m;i<W+m;i++)for(let j=-m;j<H+m;j++){if(!occ.has(key(i,j))&&!occ.has(key(i,j)+"f"))free.push([i,j]);}
@@ -525,6 +530,33 @@ function buildWorld(){
   S.signs=S.clues.map((c,k)=>makeSign(k));
   S.plants=[]; S.confetti=[];
 }
+/* ---------------- gráficos ligeros ---------------- */
+/* Las piezas que no se mueven (isla, camino, valla, árboles, granero...) se juntan en una malla por material:
+   pasan de cientos de llamadas de dibujo a unas decenas. En modo ligero (LITE) además: sin sombras, pixelRatio 1,
+   menos espuma y flores, sin humo, plantas quietas y, al terminar de crecer, las plantas de cada parcela se juntan.
+   gfx = "auto" | "hi" | "lo" (acres-gfx). En "auto" se mide la fluidez al empezar cada nivel. */
+function mergeMeshes(meshes,parent){const groups=new Map();
+  for(const m of meshes){m.updateMatrixWorld(true);const k=m.material.uuid+"|"+m.castShadow+"|"+m.receiveShadow;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m);}
+  const inv=new THREE.Matrix4().copy(parent.matrixWorld).invert();
+  for(const list of groups.values()){let n=0;const geos=list.map(m=>{const g=(m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone());g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld));n+=g.attributes.position.count;return g;});
+    const pos=new Float32Array(n*3),nor=new Float32Array(n*3);let o=0;
+    for(const g of geos){pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);o+=g.attributes.position.count;g.dispose();}
+    const bg=new THREE.BufferGeometry();bg.setAttribute("position",new THREE.BufferAttribute(pos,3));bg.setAttribute("normal",new THREE.BufferAttribute(nor,3));bg.computeBoundingSphere();
+    const mesh=new THREE.Mesh(bg,list[0].material);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow;mesh.userData.merged=true;parent.add(mesh);}
+  meshes.forEach(m=>m.parent&&m.parent.remove(m));}
+function mergeStatic(group){group.updateMatrixWorld(true);const ms=[];group.traverse(o=>{if(o.isMesh)ms.push(o);});mergeMeshes(ms,group);
+  [...group.children].forEach(c=>{if(!c.isMesh)group.remove(c);});}
+function mergeBody(b,keep){const ms=b.children.filter(o=>o.isMesh&&o!==keep);if(ms.length>1)mergeMeshes(ms,b);}
+function disposeMerged(root){root.traverse(o=>{if(o.isMesh&&o.userData.merged)o.geometry.dispose();});}
+let gfx=store.get("gfx","auto"); LITE=gfx==="lo";
+function applyGfx(){renderer.setPixelRatio(LITE?1:Math.min(devicePixelRatio||1,2));sun.castShadow=!LITE;fit();}
+const perf={on:false,dts:[]};
+function perfStart(){perf.on=gfx==="auto"&&!LITE;perf.dts=[];perf.t0=performance.now()/1000+2.8;}
+function stepPerf(now,dt){if(!perf.on||now<perf.t0)return;perf.dts.push(dt);if(perf.dts.length<45)return;perf.on=false;
+  const d=perf.dts.slice().sort((a,b)=>a-b)[perf.dts.length>>1];if(d>1/27){LITE=true;applyGfx();S.plots.forEach(mergePlot);toast(t("gfxAuto"));}}
+function mergePlot(p){if(!LITE||!p.ok||p.merged||p.plants.some(pl=>!pl.done))return;const ms=[];p.plants.forEach(pl=>pl.g.traverse(o=>{if(o.isMesh)ms.push(o);}));
+  p.g.updateMatrixWorld(true);mergeMeshes(ms,p.g);p.merged=true;}
+function gfxLabel(){return t("gfx")+": "+t("gfx_"+gfx);}
 /* ---------------- animales ---------------- */
 const ANIMALS=["chicken","duck","rabbit","pig","kitten","dog","sheep","horse"];
 const DEBUT_AT={chicken:0,duck:0,rabbit:0,pig:6,kitten:15,dog:25,sheep:35,horse:47};
@@ -567,7 +599,7 @@ const GAIT={chicken:{hop:.22,dur:.22,wait:[.5,2.1]},duck:{hop:.02,dur:.6,wait:[.
  pig:{hop:.1,dur:.34,wait:[1,3]},kitten:{hop:.18,dur:.24,wait:[1.5,4.5]},dog:{hop:.16,dur:.18,wait:[.25,1.2]},sheep:{hop:.06,dur:.45,wait:[1.5,4]},horse:{hop:.05,dur:.55,wait:[1.5,4]}};
 function makeAnimal(type,i,j,walk,r,water){
   const g=new THREE.Group(); world.add(g); const b=new THREE.Group(); g.add(b);
-  const sc=AB[type](b,r); b.traverse(o=>o.userData.animal=true);
+  const sc=AB[type](b,r); mergeBody(b); b.traverse(o=>o.userData.animal=true);
   const y=water?-.9:.06; g.position.set(wx(i),y,wz(j)); g.scale.setScalar(sc); g.rotation.y=r()*6.28;
   const a={type,g,b,i,j,fi:i,fj:j,t:1,next:performance.now()/1000+r()*2,walk,r,happy:0,water,gait:GAIT[type],y};
   g.traverse(o=>o.userData.owner=a); S.animalCells.add(i+","+j); return a;
@@ -617,7 +649,7 @@ function farmerBody(b,r){
 }
 function makeFarmer(i,j,walk,r){
   const g=new THREE.Group(); world.add(g); const b=new THREE.Group(); g.add(b);
-  const {legs,arms}=farmerBody(b,r);
+  const {legs,arms}=farmerBody(b,r); mergeBody(b);
   g.position.set(wx(i),.06,wz(j)); g.scale.setScalar(1.3); g.rotation.y=r()*6.28;
   const a={type:"farmer",name:NAMES[(r()*NAMES.length)|0],g,b,i,j,fi:i,fj:j,t:1,next:performance.now()/1000+r()*2,walk,r,happy:0,water:false,gait:{hop:.03,dur:.42,wait:[1,3.5]},y:.06,legs,arms,wave:0};
   g.traverse(o=>o.userData.owner=a); S.animalCells.add(i+","+j); return a;
@@ -638,7 +670,7 @@ function makeTractor(phase,r){
   const W=S.W,H=S.H, xL=wx(-2),xR=wx(W+1),zT=wz(-2),zB=wz(H+1);
   const pts=[[xL,zT],[xR,zT],[xR,zB],[xL,zB]], L=2*((xR-xL)+(zB-zT));
   const tr={type:"tractor",g,b,wheels,pipe,pts,L,p:phase*L,speed:.85+r()*.3,puff:0,happy:0,rot:0};
-  g.traverse(o=>o.userData.owner=tr); g.scale.setScalar(1.15); placeTractor(tr,0,true); return tr;
+  mergeBody(b,pipe); g.traverse(o=>o.userData.owner=tr); g.scale.setScalar(1.15); placeTractor(tr,0,true); return tr;
 }
 function placeTractor(tr,dt,snap){
   tr.p=(tr.p+tr.speed*dt*(tr.happy>0?1.8:1))%tr.L; let d=tr.p;
@@ -650,7 +682,7 @@ const puffs=[];
 function stepTractor(tr,now,dt){
   placeTractor(tr,dt);tr.wheels.forEach(w=>w.rotation.x+=dt*tr.speed*4);tr.b.position.y=Math.abs(Math.sin(now*14))*.012;
   if(tr.happy>0)tr.happy-=dt;
-  tr.puff-=dt;if(tr.puff<0){tr.puff=.35;const v=new THREE.Vector3();tr.pipe.getWorldPosition(v);const m=bx(world,.1,.1,.1,0xE6E6E6,v.x,v.y+.25,v.z,{base:false,shadow:false});puffs.push({m,life:1.1});}
+  tr.puff-=dt;if(tr.puff<0&&!LITE){tr.puff=.35;const v=new THREE.Vector3();tr.pipe.getWorldPosition(v);const m=bx(world,.1,.1,.1,0xE6E6E6,v.x,v.y+.25,v.z,{base:false,shadow:false});puffs.push({m,life:1.1});}
 }
 function stepPuffs(dt){for(let i=puffs.length-1;i>=0;i--){const q=puffs[i];q.life-=dt;q.m.position.y+=dt*.5;q.m.scale.setScalar(1+(1.1-q.life)*1.8);if(q.life<0){q.m.parent&&q.m.parent.remove(q.m);puffs.splice(i,1);}}}
 function pokeAnimal(e){const b=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},camera);
@@ -735,8 +767,10 @@ function place(r){
 }
 function refresh(){
   // casillas
-  S.tiles.forEach((tile,i)=>{const x=i%S.W,y=(i/S.W)|0;tile.material=M((x+y)%2?0xB88453:0xAF7C4C);});
-  S.plots.forEach(p=>{for(let yy=p.y;yy<p.y+p.h;yy++)for(let xx=p.x;xx<p.x+p.w;xx++){S.tiles[yy*S.W+xx].material=M(p.ok?((xx+yy)%2?0x7E4E2B:0x744727):0xC98B6E);}});
+  const tc=new THREE.Color(), tile=(i,c)=>S.tiles.setColorAt(i,tc.setHex(c));
+  for(let i=0;i<S.W*S.H;i++){const x=i%S.W,y=(i/S.W)|0;tile(i,(x+y)%2?0xB88453:0xAF7C4C);}
+  S.plots.forEach(p=>{for(let yy=p.y;yy<p.y+p.h;yy++)for(let xx=p.x;xx<p.x+p.w;xx++)tile(yy*S.W+xx,p.ok?((xx+yy)%2?0x7E4E2B:0x744727):0xC98B6E);});
+  S.tiles.instanceColor.needsUpdate=true;
   // carteles
   S.signs.forEach(s=>{const c=S.clues[s.k];const p=S.plots.find(p=>p.ok&&p.k===s.k);
     s.sp.material.map=p?signTex(c.n,CROP_COLORS[S.crop[s.k]],"#FFFFFF"):signTex(c.n,"#FFFDF6","#2B2320");s.sp.material.needsUpdate=true;});
@@ -785,7 +819,7 @@ function startLevel(d,l,seed){
   S.demo=false; S.d=d; S.l=l; const [W,H,max]=DIFFS[d].levels[l];
   const g=gIndex(d,l); S.debut=seed==null?ANIMALS.find(a=>DEBUT_AT[a]===g&&g>0):null;
   loadPuzzle(W,H,max,seed??seedOf(d,l)); S.variant=seed!=null;
-  S.startedAt=performance.now(); S.tEnd=0; resetView(); clearInput(); document.body.classList.remove('demo');
+  S.startedAt=performance.now(); S.tEnd=0; resetView(); perfStart(); clearInput(); document.body.classList.remove('demo');
   $("menu").hidden=true; $("win").hidden=true; $("worldDone").hidden=true; updateHintBadge(); fit(); refresh(); texts(); showBanner();
   if(tutoForce||(d===0&&l===0&&seed==null&&!store.get("tuto",false))){tutoForce=false;setTimeout(()=>{if(S.d===d&&S.l===l&&!S.plots.length)tutoStart();},300);}
   if(S.debut){const a=S.chickens.find(x=>x.type===S.debut);setTimeout(()=>{toast(t("newFriend",{a:T[lang].animals[S.debut].toLowerCase()}));if(a){a.happy=2;voice(a.type);}},2500);}
@@ -1082,7 +1116,7 @@ function stepTuto(now){if(!tuto)return;const R=tuto.r,a=[R.x,R.y],b=[R.x+R.w-1,R
   if(cell&&op>.5)showGhost(rectOf(a,cell));else if(!pick)hideGhost();}
 /* ---------------- bucle ---------------- */
 const easeBack=x=>{x=Math.min(1,Math.max(0,x));const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
-const GROW=2.4; let last=performance.now()/1000;
+const GROW=2.4; let last=performance.now()/1000, frameN=0;
 function frame(){
   const now=performance.now()/1000, dt=Math.min(.05,now-last); last=now;
   for(const pl of S.plants){
@@ -1092,7 +1126,8 @@ function frame(){
       if(e>1.3)pl.done=true;}
     if(pl.wilt&&now>pl.wilt){if(!pl.wilted){pl.wilted=true;pl.parts.forEach(pt=>pt.m.material=M(0xA0844A));}pl.g.rotation.x=Math.min(1.25,(now-pl.wilt)*2.2);}
     if(!LITE)pl.g.rotation.z=Math.sin(now*1.6+pl.phase)*.04; }
-  stepLabels(now); stepTuto(now);
+  stepLabels(now); stepTuto(now); stepPerf(now,dt);
+  if(LITE&&!S.demo&&(frameN++%30===0))S.plots.forEach(mergePlot);
   S.chickens.forEach(c=>stepAnimal(c,now,dt));(S.tractors||[]).forEach(tr=>stepTractor(tr,now,dt));stepPuffs(dt);
   S.signs.forEach(s=>{const sel=s.k===S.sel&&!S.demo;const sc=sel?.95+Math.sin(now*6)*.05:.78;s.sp.scale.set(sc,sc,1);s.sp.position.y=.95+(sel?Math.sin(now*4)*.06:0)+(s.jolt&&now-s.jolt<1.2?Math.abs(Math.sin((now-s.jolt)*14))*.35*(1-(now-s.jolt)/1.2):0);});
   if(S.hintMesh){const a=now-S.hintMesh.userData.t0;S.hintMesh.material.opacity=.25+.25*Math.sin(a*6);if(a>3){world.remove(S.hintMesh);S.hintMesh=null;}}
@@ -1121,6 +1156,7 @@ function renderMenu(){
     return `<button class="lvbtn${i===menuL?" sel":""}${i===nxt&&!stars[menuD+"-"+i]?" next":""}" data-l="${i}"><b>${i+1}</b><small>${L[0]}×${L[1]}</small><div class="stars">${[0,1,2].map(k=>starSVG(k<s)).join("")}</div></button>`;}).join("");
   document.querySelectorAll(".diff").forEach(b=>b.onclick=()=>{menuD=+b.dataset.d;store.set("menuD",menuD);menuL=firstOpen(menuD);sfx("tick");renderMenu();});
   document.querySelectorAll(".lvbtn").forEach(b=>b.onclick=()=>{menuL=+b.dataset.l;sfx("tick");renderMenu();});
+  $("gfxBtn").textContent=gfxLabel();
   $("playBtn").textContent=`${t("play")} · ${T[lang].diff[menuD]} ${menuL+1}`;
   $("resumeBtn").hidden=S.demo||S.won; $("resumeBtn").textContent=t("resume"); $("albumBtn").textContent=t("album");
 }
@@ -1145,6 +1181,7 @@ $("langBtn").onclick=()=>setLang(lang==="es"?"en":"es");
 $("sndBtn").onclick=()=>{audio();sound=!sound;store.set("sound",sound);sndIcon();sfx("tick");syncMusic();};
 $("musBtn").onclick=()=>{audio();music=!music;store.set("music",music);musicIcon();syncMusic();};
 $("playBtn").onclick=()=>{audio();sfx("good");startLevel(menuD,menuL);};
+$("gfxBtn").onclick=()=>{gfx={auto:"hi",hi:"lo",lo:"auto"}[gfx];store.set("gfx",gfx);LITE=gfx==="lo";applyGfx();sfx("tick");renderMenu();};
 $("howBtn").onclick=()=>{audio();sfx("good");tutoForce=true;startLevel(0,0);};
 $("resumeBtn").onclick=()=>{$("menu").hidden=true;};
 $("menuBtn").onclick=openMenu; $("winMenuBtn").onclick=()=>{$("win").hidden=true;openMenu();};
@@ -1154,7 +1191,7 @@ $("zoomIn").onclick=()=>setZoom(zoomGoal*1.3); $("zoomOut").onclick=()=>setZoom(
 $("undoBtn").onclick=undo; $("hintBtn").onclick=useHint; $("newBtn").onclick=()=>{if(!S.demo)startLevel(S.d,S.l,Math.floor(Math.random()*1e9));};
 $("clearBtn").onclick=()=>{if(S.demo||S.won||!S.plots.length)return;S.hist.push(S.plots.slice());S.plots.forEach(removePlot);S.plots=[];sfx("remove");refresh();};
 
-startDemo(); texts(); openMenu(); requestAnimationFrame(frame);
+applyGfx(); startDemo(); texts(); openMenu(); requestAnimationFrame(frame);
 try{document.fonts.load('72px "Lilita One"').then(()=>{for(const k in texC)delete texC[k];refresh();});}catch(e){}
 </script>
 
