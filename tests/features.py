@@ -200,7 +200,29 @@ async def t_classes(b):
     check(await page.evaluate("stars['0-1']===2&&barnTotal===40"), "migración: el progreso antiguo pasa a «Jugar sin nombre»")
     await ctx.close()
 
-TESTS = [t_input, t_tuto_music, t_gfx, t_classes]
+async def t_feria(b):
+    ctx, page, errs = await new_page(b, query="?feria")
+    check(await page.is_visible("#feriaBox") and not await page.is_visible("#lvls") and await page.is_visible("#feriaBox .qr svg"), "feria: el menú muestra el reto y el QR")
+    await shot(page, "feria-menu")
+    await page.click("#feriaBox button:has-text(\"Empezar\")"); await page.wait_for_timeout(500)
+    for i in range(3):
+        check(await page.evaluate(f"S.feria&&S.l==={i}"), f"feria: granja {i+1} de 3")
+        await page.evaluate("S.rects.forEach(R=>place({...R}))"); await page.wait_for_timeout(5000)
+    check(await page.is_visible("#feriaEnd"), "feria: al terminar sale el tiempo")
+    await page.fill("#feBody input", "zoe"); await page.keyboard.press("Enter"); await page.wait_for_timeout(300)
+    board = await page.evaluate("feriaBoard()")
+    check(len(board) == 1 and board[0]["ini"] == "ZOE", f"feria: el marcador del día guarda el tiempo ({board})")
+    await shot(page, "feria-fin")
+    check(await page.evaluate("Object.keys(DB.players).length===0&&Object.keys(DB.guest.stars).length===0"), "feria: no guarda progreso de jugadores")
+    await page.evaluate("lastInput=performance.now()-61000"); await page.wait_for_timeout(600)
+    check(await page.evaluate("!S.feria&&S.demo&&!$('menu').hidden&&$('feriaEnd').hidden"), "feria: tras 60 s sin tocar vuelve al menú")
+    check(not errs, f"feria: sin errores {errs[:3]}")
+    await ctx.close()
+    ctx, page, errs = await new_page(b)
+    check(not await page.is_visible("#feriaBox"), "sin ?feria el menú es el normal")
+    await ctx.close()
+
+TESTS = [t_input, t_tuto_music, t_gfx, t_classes, t_feria]
 
 async def main():
     only = sys.argv[1:]

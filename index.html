@@ -159,6 +159,18 @@ body.demo .view{visibility:hidden}
 @media (max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
 .how div{background:var(--paper-2);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4;display:grid;gap:4px}
 .how b{font:400 16px var(--display);color:var(--green-d);letter-spacing:.01em}
+.panel.feria>:not(.feria-box):not(.langs){display:none!important}
+.panel.feria #gfxBtn{display:none}
+.feria-box{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;align-items:center}
+@media (max-width:620px){.feria-box{grid-template-columns:minmax(0,1fr)}}
+.fmain{display:grid;gap:10px;justify-items:center;text-align:center}
+.ftitle{font:400 34px/1 var(--display);color:var(--green-d)}
+.chunk.sm.big{font:400 26px var(--display);padding:14px 30px}
+body.feria-run #newBtn,body.feria-run .dots{display:none}
+.fboard{width:100%;max-width:320px}
+.fqr{display:grid;gap:6px;justify-items:center;text-align:center;font-size:14px}
+.fqr .qr{width:180px;height:180px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 4px 0 rgba(43,35,32,.15)}
+.fqr .qr svg{width:100%;height:100%;display:block}
 .linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--green-d);text-decoration:underline;cursor:pointer}
 .who{display:grid;gap:8px;justify-items:center;background:var(--paper-2);border-radius:16px;padding:10px 12px}
 .wtitle{font:400 20px var(--display);letter-spacing:.01em}
@@ -250,6 +262,7 @@ body.demo .view{visibility:hidden}
   <div class="menu-card">
     <h1 class="logo" id="logo"></h1>
     <div class="panel">
+      <div class="feria-box" id="feriaBox" hidden></div>
       <div class="who" id="who"></div>
       <div class="langs"><button class="chunk" data-lang="es">Español</button><button class="chunk" data-lang="en">English (US)</button><button class="chunk" id="gfxBtn"></button></div>
       <div class="diffs" id="diffs"></div>
@@ -300,6 +313,7 @@ body.demo .view{visibility:hidden}
     <div class="cta"><button class="chunk g" id="wdNext"></button><button class="chunk b" id="wdAlbum"></button><button class="chunk" id="wdClose"></button></div>
   </div>
 </div>
+<div class="overlay win" id="feriaEnd" hidden><div class="win-card"><div class="tbody" id="feBody"></div></div></div>
 <div class="overlay win" id="myclass" hidden><div class="win-card wide"><div class="tbody" id="mcBody"></div></div></div>
 <div class="overlay win" id="teach" hidden><div class="win-card wide"><div class="tbody" id="tBody"></div></div></div>
 <div id="fx" aria-hidden="true"></div>
@@ -356,7 +370,7 @@ function generate(W,H,maxA,seed){
 
 /* ---------------- textos ---------------- */
 const T={
- es:{p_who:"¿Quién juega?",p_ini:"Tus 3 letras",p_cls:"Código de clase",p_cls_ph:"(si tienes)",p_enter:"Entrar",p_guest:"Jugar sin nombre",p_guest_on:"Jugando sin nombre",p_change:"Cambiar",p_bad_ini:"Escribe 3 letras (tus iniciales).",
+ es:{fr_title:"Reto de 2 minutos",fr_sub:"Resuelve 3 granjas lo más rápido que puedas. Cada pista suma 10 segundos.",fr_go:"¡Empezar el reto!",fr_board:"Mejores de hoy",fr_empty:"Todavía nadie. ¡Sé el primero!",fr_qr:"Llévate el juego",fr_farm:"Reto · Granja {n} de 3",fr_next:"¡Granja lista! A por la siguiente…",fr_done:"¡Reto completado!",fr_time:"Tu tiempo: {t}",fr_pen:"Incluye {s} segundos por {h} pistas.",fr_ini:"Tus 3 letras",fr_save:"Guardar",fr_rank:"¡Puesto {r} de hoy!",fr_again:"Otra vez",fr_exit:"Salir",p_who:"¿Quién juega?",p_ini:"Tus 3 letras",p_cls:"Código de clase",p_cls_ph:"(si tienes)",p_enter:"Entrar",p_guest:"Jugar sin nombre",p_guest_on:"Jugando sin nombre",p_change:"Cambiar",p_bad_ini:"Escribe 3 letras (tus iniciales).",
 my_class:"Mi clase",cls_in:"Estás en la clase {c}.",cls_none:"Todavía no estás en ninguna clase.",cls_bad:"El código de clase tiene 4 letras.",cls_join:"Unirme",cls_joined:"¡Bienvenido a {c}! Tu progreso viene contigo.",
 cls_send_note:"Al terminar, pulsa «Entregar mi progreso» y sube el archivo a Google Classroom. Para seguir en otro Chromebook, carga ese mismo archivo allí.",cls_send:"Entregar mi progreso",cls_load:"Cargar mi progreso",cls_sent:"Archivo descargado. Súbelo a Google Classroom.",
 cls_loaded:"¡Progreso cargado!",cls_loaded_other:"Archivo cargado, pero era de otro jugador.",file_bad:"Ese archivo no es de Parcelas.",file_tamper:"Ese archivo se ha cambiado a mano y no se puede cargar.",
@@ -394,7 +408,7 @@ t_teachers:"Cuentas de maestro",t_teacher_gone:"Cuenta de {n} borrada.",del:"Bor
   says:{chicken:"¡cocorocó!",duck:"¡cuac cuac!",rabbit:"*snif snif*",pig:"¡oinc oinc!",kitten:"¡miau!",dog:"¡guau guau!",sheep:"¡beee!",horse:"¡iiijiii!"},
   newFriend:"¡Nuevo vecino en la granja: {a}!",friendsTitle:"Vecinos de la granja",
   crops:[["zanahoria","zanahorias"],["tomate","tomates"],["mazorca","mazorcas"],["calabaza","calabazas"],["berenjena","berenjenas"],["fresa","fresas"],["girasol","girasoles"],["col","coles"],["pimiento","pimientos"],["sandía","sandías"],["lechuga","lechugas"]]},
- en:{p_who:"Who's playing?",p_ini:"Your 3 letters",p_cls:"Class code",p_cls_ph:"(if you have one)",p_enter:"Go",p_guest:"Play without a name",p_guest_on:"Playing without a name",p_change:"Switch",p_bad_ini:"Type 3 letters (your initials).",
+ en:{fr_title:"2-minute challenge",fr_sub:"Solve 3 farms as fast as you can. Each hint adds 10 seconds.",fr_go:"Start the challenge!",fr_board:"Today's best",fr_empty:"Nobody yet. Be the first!",fr_qr:"Take the game with you",fr_farm:"Challenge · Farm {n} of 3",fr_next:"Farm done! On to the next one…",fr_done:"Challenge complete!",fr_time:"Your time: {t}",fr_pen:"Includes {s} seconds for {h} hints.",fr_ini:"Your 3 letters",fr_save:"Save",fr_rank:"#{r} today!",fr_again:"Again",fr_exit:"Exit",p_who:"Who's playing?",p_ini:"Your 3 letters",p_cls:"Class code",p_cls_ph:"(if you have one)",p_enter:"Go",p_guest:"Play without a name",p_guest_on:"Playing without a name",p_change:"Switch",p_bad_ini:"Type 3 letters (your initials).",
 my_class:"My class",cls_in:"You're in class {c}.",cls_none:"You're not in a class yet.",cls_bad:"The class code has 4 letters.",cls_join:"Join",cls_joined:"Welcome to {c}! Your progress comes with you.",
 cls_send_note:"When you finish, press \"Hand in my progress\" and upload the file to Google Classroom. To keep playing on another Chromebook, load that same file there.",cls_send:"Hand in my progress",cls_load:"Load my progress",cls_sent:"File downloaded. Upload it to Google Classroom.",
 cls_loaded:"Progress loaded!",cls_loaded_other:"File loaded, but it belonged to another player.",file_bad:"That isn't an Array Acres file.",file_tamper:"That file was edited by hand and can't be loaded.",
@@ -526,7 +540,7 @@ function renderPlayer(){const box=$("who");box.innerHTML="";
     box.append(el('b',{className:'wtitle'},t("p_who")),el('form',{className:'prow',on:{submit:e=>{e.preventDefault();audio();const bad=login(ini.value,cls.value);
         if(bad){msg.textContent=bad;sfx("bad");return;}sfx("good");renderMenu();}}},
       field(t("p_ini"),ini),field(t("p_cls"),cls),tbtn("g",t("p_enter"),null,"submit"),tbtn("",t("p_guest"),()=>{audio();playAsGuest();sfx("tick");renderMenu();})),msg);
-    if(!S.feria)focusSoon(ini);return;}
+    if(!FERIA_ON)focusSoon(ini);return;}
   const r=curRec();
   box.append(el('div',{className:'prow me'},el('span',{className:'badge-ini'},r.ini||"?"),
     el('span',{className:'pwho'},r===DB.guest?t("p_guest_on"):(r.cls?clsLabel(r.cls):t("t_nocls"))),
@@ -1055,12 +1069,12 @@ function loadPuzzle(W,H,max,seed){
   buildWorld();
 }
 let tutoForce=false;
-function startLevel(d,l,seed){
+function startLevel(d,l,seed,dims){
   tuto=null;$("tutoHand").hidden=true;
-  S.demo=false; S.d=d; S.l=l; const [W,H,max]=DIFFS[d].levels[l];
+  S.demo=false; S.d=d; S.l=l; const [W,H,max]=dims||DIFFS[d].levels[l];
   const g=gIndex(d,l); S.debut=seed==null?ANIMALS.find(a=>DEBUT_AT[a]===g&&g>0):null;
   loadPuzzle(W,H,max,seed??seedOf(d,l)); S.variant=seed!=null;
-  S.startedAt=performance.now(); S.tEnd=0; resetView(); perfStart(); clearInput(); document.body.classList.remove('demo');
+  S.startedAt=performance.now(); S.tEnd=0; resetView(); perfStart(); clearInput(); document.body.classList.remove('demo'); document.body.classList.toggle('feria-run',!!S.feria);
   $("menu").hidden=true; $("win").hidden=true; $("worldDone").hidden=true; updateHintBadge(); fit(); refresh(); texts(); showBanner();
   if(tutoForce||(d===0&&l===0&&seed==null&&!store.get("tuto",false))){tutoForce=false;setTimeout(()=>{if(S.d===d&&S.l===l&&!S.plots.length)tutoStart();},300);}
   if(S.debut){const a=S.chickens.find(x=>x.type===S.debut);setTimeout(()=>{toast(t("newFriend",{a:T[lang].animals[S.debut].toLowerCase()}));if(a){a.happy=2;voice(a.type);}},2500);}
@@ -1071,7 +1085,7 @@ function startDemo(){
 }
 function showBanner(){
   const b=$("banner"); b.hidden=true; void b.offsetWidth;
-  $("bnWorld").textContent=T[lang].diff[S.d]; $("bnLevel").textContent=S.variant?t("newFarm"):t("levelOf",{n:S.l+1,m:NL});
+  $("bnWorld").textContent=T[lang].diff[S.d]; $("bnLevel").textContent=S.feria?t("fr_farm",{n:S.l+1}):S.variant?t("newFarm"):t("levelOf",{n:S.l+1,m:NL});
   $("bnSub").textContent=t("bannerSub",{H:S.H,W:S.W,A:S.W*S.H,p:S.clues.length}); b.hidden=false;
   clearTimeout(b._t); b._t=setTimeout(()=>b.hidden=true,2500);
 }
@@ -1103,6 +1117,8 @@ function winGame(good){
   // mundo completado
   let worldNow=null; if(!S.variant){const all=DIFFS[S.d].levels.every((_,i)=>stars[S.d+"-"+i]); if(all&&!worldDone[S.d]){worldDone[S.d]=1;saveCur();worldNow=S.d;}}
   const harvested=good.reduce((a,p)=>a+p.w*p.h,0);
+  if(S.feria){S.feria.hints+=S.hints;S.feria.errors+=S.errors;const end=S.l>=FERIA_FARMS.length-1;if(end)S.feria.tEnd=performance.now();
+    setTimeout(()=>harvestFX(good,()=>{confetti();sfx("win");if(!end){toast(t("fr_next"));setTimeout(()=>{if(S.feria)feriaFarm(S.l+1);},1100);}else feriaEnd();}),500);return;}
   setTimeout(()=>harvestFX(good,()=>{
     barnTotal+=harvested; saveCur(); $("barnCount").textContent=barnTotal;
     confetti(); sfx("win");
@@ -1281,7 +1297,41 @@ addEventListener("keydown",e=>{idlePing();
 function undo(){pick=null;hideGhost();if(!S.hist.length||S.won)return;S.plots.forEach(removePlot);S.plots=S.hist.pop();S.plots.forEach(attachPlot);sfx("remove");refresh();}
 
 function closeOverlay(o){if(o.id==="teach")closeTeacher();else o.hidden=true;}
-function idlePing(){}
+/* ---------------- modo feria ---------------- */
+/* Con ?feria (o #feria) en la dirección, el menú se convierte en el puesto del festival:
+   reto de 3 granjas pequeñas contra el reloj (+10 s por pista), marcador del día en este ordenador
+   (acres-feria-AAAA-MM-DD), QR para llevarse el juego y vuelta al menú tras 60 s sin tocar nada.
+   Durante el reto se juega con un registro temporal: no se guarda nada en los jugadores. */
+const FERIA_ON=/[?#&]feria\b/.test(location.search+location.hash);
+const FERIA_FARMS=[[4,3,6,2],[5,4,7,4003],[6,5,8,11062]], FERIA_PEN=10, FERIA_IDLE=60000;
+const QR_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM34 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM4 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM34 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM2 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM23 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM23 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z" fill="#2B2320"/></svg>`;
+let lastInput=performance.now();
+function idlePing(){lastInput=performance.now();}
+addEventListener("pointerdown",idlePing,true);
+const feriaKey=()=>"feria-"+dstr(new Date());
+const feriaBoard=()=>store.get(feriaKey(),[]);
+function feriaStart(){audio();S.feria={t0:performance.now(),hints:0,errors:0};usePlayer(blankRec("",""));feriaFarm(0);}
+function feriaFarm(i){const [W,H,m,seed]=FERIA_FARMS[i];startLevel(0,i,seed,[W,H,m]);}
+function feriaScore(){const f=S.feria;return Math.round((f.tEnd-f.t0)/1000+f.hints*FERIA_PEN);}
+function feriaEnd(){const f=S.feria,sc=feriaScore();$("feriaEnd").hidden=false;renderFeriaEnd(sc,null);}
+function renderFeriaEnd(sc,rank){const box=$("feBody"),f=S.feria;box.innerHTML="";
+  box.append(el('h2',{},t("fr_done")),el('p',{className:'eqbig'},t("fr_time",{t:fmt(sc)})));
+  if(f&&f.hints)box.append(el('p',{className:'p muted'},t("fr_pen",{s:f.hints*FERIA_PEN,h:f.hints})));
+  if(rank==null){const ini=el('input',{className:'inp ini',maxLength:3,placeholder:"ABC",autocomplete:"off",spellcheck:false});ini.addEventListener("input",()=>{ini.value=normIni(ini.value);});focusSoon(ini);
+    box.append(el('form',{className:'prow',on:{submit:e=>{e.preventDefault();const v=normIni(ini.value);if(v.length!==3){ini.focus();return;}
+      const b=feriaBoard();const row={ini:v,s:sc,at:Date.now()};b.push(row);b.sort((x,y)=>x.s-y.s||x.at-y.at);store.set(feriaKey(),b.slice(0,50));sfx("win");renderFeriaEnd(sc,b.indexOf(row)+1);}}},
+      field(t("fr_ini"),ini),tbtn("g",t("fr_save"),null,"submit")));}
+  else box.append(el('p',{className:'perfect',style:'animation-delay:0s'},t("fr_rank",{r:rank})));
+  box.append(boardEl(5),el('div',{className:'cta'},tbtn("g",t("fr_again"),()=>{$("feriaEnd").hidden=true;feriaStart();}),tbtn("",t("fr_exit"),feriaReset)));}
+function boardEl(n){const b=feriaBoard().slice(0,n),tb=el('tbody');
+  b.forEach((r,i)=>tb.append(el('tr',{},el('td',{className:'r'},i+1+"."),el('td',{className:'ini'},r.ini),el('td',{className:'r'},fmt(r.s)))));
+  if(!b.length)tb.append(el('tr',{},el('td',{className:'muted'},t("fr_empty"))));
+  return el('div',{className:'fboard'},el('div',{className:'eyebrow'},t("fr_board")),el('table',{className:'tt'},tb));}
+function renderFeria(){const box=$("feriaBox");box.innerHTML="";
+  box.append(el('div',{className:'fmain'},el('b',{className:'ftitle'},t("fr_title")),el('p',{className:'p'},t("fr_sub")),tbtn("g big",t("fr_go"),feriaStart),boardEl(10)),
+    el('div',{className:'fqr'},el('div',{className:'qr',innerHTML:QR_SVG}),el('b',{},t("fr_qr")),el('span',{className:'muted'},"intheguetto-netizen.github.io/parcelas")));}
+function feriaReset(){S.feria=null;document.querySelectorAll(".overlay.win").forEach(o=>o.hidden=true);usePlayer(curRec());clearInput();startDemo();openMenu();idlePing();}
+function stepFeria(){if(!FERIA_ON)return;if(performance.now()-lastInput>FERIA_IDLE&&(S.feria||!$("feriaEnd").hidden||!S.demo))feriaReset();}
 /* ---------------- sonido ---------------- */
 let AC=null;function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}else if(AC.state==="suspended")AC.resume();syncMusic();}
 function tone(f,d,type="triangle",v=.12,f2,delay=0){if(!sound||!AC)return;const t0=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
@@ -1375,7 +1425,8 @@ function frame(){
   for(let i=S.confetti.length-1;i>=0;i--){const c=S.confetti[i];c.vy-=6*dt;c.m.position.x+=c.vx*dt;c.m.position.y+=c.vy*dt;c.m.position.z+=c.vz*dt;c.m.rotation.x+=c.rx*dt;c.m.rotation.y+=c.ry*dt;c.life-=dt;
     if(c.life<0||c.m.position.y<-1){world.remove(c.m);S.confetti.splice(i,1);}}
   if(S.demo){yaw=0.35+Math.sin(now*.15)*.35;fit();} else stepView(dt);
-  if(!S.demo&&!S.won&&S.startedAt)$("clock").textContent=fmt((performance.now()-S.startedAt)/1000);
+  if(!S.demo&&!S.won&&S.startedAt)$("clock").textContent=fmt((performance.now()-(S.feria?S.feria.t0:S.startedAt))/1000);
+  stepFeria();
   renderer.render(scene,camera); requestAnimationFrame(frame);
 }
 
@@ -1388,6 +1439,7 @@ const TROPHY=`<svg class="tro" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-
 function renderMenu(){
   $("logo").innerHTML=`${t("brand")}<small>${t("logoSub")}</small>`;
   $("foot").innerHTML=t("foot"); renderPlayer();
+  document.querySelector(".panel").classList.toggle("feria",FERIA_ON); $("feriaBox").hidden=!FERIA_ON; if(FERIA_ON)renderFeria();
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("diffs").innerHTML=DIFFS.map((D,d)=>{const mx=Math.max(...D.levels.map(l=>l[2]));const got=D.levels.filter((_,i)=>stars[d+"-"+i]).length;
     return `<button class="diff" data-d="${d}" aria-pressed="${d===menuD}"><div class="pip">${[0,1,2,3,4].map(i=>`<i class="${i<=d?"on":""}"></i>`).join("")}</div><b>${T[lang].diff[d]}</b><span>${D.levels[0][0]}×${D.levels[0][1]} – ${D.levels.at(-1)[0]}×${D.levels.at(-1)[1]}<br>${t("upTo",{n:mx})}</span><span>${worldDone[d]?TROPHY:""} ${got}/${NL}</span></button>`;}).join("");
@@ -1409,7 +1461,7 @@ function texts(){
   $("brand").textContent=t("brand"); $("langBtn").textContent=lang==="es"?"EN":"ES";
   $("nextBtn").textContent=t("next")+" →"; $("againBtn").textContent=t("again"); $("winMenuBtn").textContent=t("menu");
   $("barnCount").textContent=barnTotal;
-  if(!S.demo){$("lvName").textContent=`${T[lang].diff[S.d]} · ${S.variant?t("variant"):t("levelShort",{n:S.l+1,m:NL})}`;
+  if(!S.demo){$("lvName").textContent=S.feria?t("fr_farm",{n:S.l+1}):`${T[lang].diff[S.d]} · ${S.variant?t("variant"):t("levelShort",{n:S.l+1,m:NL})}`;
     $("lvDots").innerHTML=Array.from({length:NL},(_,i)=>`<i class="${i===S.l?"cur":stars[S.d+"-"+i]?"done":""}"></i>`).join("");}
   if(!$("album").hidden)renderAlbum();
   sndIcon(); musicIcon(); refresh(); renderMenu();
