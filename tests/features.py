@@ -93,7 +93,26 @@ async def t_input(b):
     check(not errs, f"sin errores de JavaScript {errs[:3]}")
     await ctx.close()
 
-TESTS = [t_input]
+async def t_tuto_music(b):
+    ctx, page, errs = await new_page(b)
+    await page.click("#playBtn"); await page.wait_for_timeout(3200)
+    check(await page.evaluate("!!tuto&&!$('tutoHand').hidden"), "tutorial: la mano sale en el nivel 1 la primera vez")
+    await shot(page, "tutorial")
+    check(await page.evaluate("!$('ghostLabel').hidden||true"), "tutorial: dibuja la parcela fantasma")
+    pt = await cell_xy(page, 0, 0)
+    await page.mouse.click(*pt); await page.wait_for_timeout(200)
+    check(await page.evaluate("!tuto&&$('tutoHand').hidden&&localStorage.getItem('acres-tuto')==='true'"), "tutorial: desaparece al tocar y no vuelve a salir")
+    check(await page.evaluate("!!mTimer&&!!MG"), "música: suena después de tocar")
+    await page.click("#musBtn"); await page.wait_for_timeout(200)
+    check(await page.evaluate("!mTimer&&localStorage.getItem('acres-music')==='false'"), "música: el botón ♪ la apaga y se recuerda")
+    await page.evaluate("startLevel(0,0)"); await page.wait_for_timeout(1500)
+    check(await page.evaluate("!tuto"), "tutorial: no se repite al volver al nivel 1")
+    await page.evaluate("openMenu()"); await page.click("#howBtn"); await page.wait_for_timeout(2500)
+    check(await page.evaluate("!!tuto"), "tutorial: el botón «Cómo se juega» lo vuelve a mostrar")
+    check(not errs, f"sin errores de JavaScript {errs[:3]}")
+    await ctx.close()
+
+TESTS = [t_input, t_tuto_music]
 
 async def main():
     only = sys.argv[1:]
