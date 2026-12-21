@@ -1,5 +1,18 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Parcelas</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parcelas · Array Acres</title>
+<meta name="description" content="Parcelas / Array Acres: un juego de granja en 3D para practicar arrays de multiplicación (filas × columnas). A 3D farm puzzle game to practice multiplication arrays (rows × columns).">
+<meta name="theme-color" content="#4DB9E6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Parcelas · Array Acres">
+<meta property="og:description" content="El huerto de las multiplicaciones · The multiplication farm">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235BC24A'/%3E%3Crect x='5' y='7' width='22' height='18' rx='2' fill='%23B88453'/%3E%3Cpath d='M12.3 7v18M19.6 7v18M5 16h22' stroke='%237E4E2B' stroke-width='1.6'/%3E%3Crect x='9' y='3' width='14' height='11' rx='3' fill='%23FFFDF6' stroke='%232B2320' stroke-width='1.2'/%3E%3Ctext x='16' y='12' font-family='Arial Black,Arial' font-weight='900' font-size='9' text-anchor='middle' fill='%232B2320'%3E12%3C/text%3E%3C/svg%3E">
+<style>:root{color-scheme:light}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap">
 <style>
 /* Layout: juego de una pantalla. Barra superior, isla 3D en el centro con herramientas flotantes, cuaderno de cuentas a la derecha (debajo en móvil). Estética low-poly de colores planos, un solo tema deliberado. */
@@ -87,7 +100,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .clock{font:400 20px var(--display);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
 .spacer{flex:1}
 @media (max-width:520px){.brand{display:none}}
-body.demo .prog,body.demo .clock,body.demo .lvl,body.demo .tools{visibility:hidden}
+body.demo .prog,body.demo .clock,body.demo .lvl,body.demo .tools,body.demo .barn{visibility:hidden}
 .tools{position:absolute;left:12px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;z-index:3;right:12px;pointer-events:none}
 .tools > *{pointer-events:auto}
 .badge{background:var(--red);color:#fff;border-radius:8px;font-size:11px;padding:0 5px;margin-left:-2px}
@@ -139,6 +152,8 @@ body.demo .prog,body.demo .clock,body.demo .lvl,body.demo .tools{visibility:hidd
 @media (max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
 .how div{background:var(--paper-2);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4;display:grid;gap:4px}
 .how b{font:400 16px var(--display);color:var(--green-d);letter-spacing:.01em}
+.foot{margin:0;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+.foot a{color:var(--green-d)}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cta .chunk{font-size:22px;padding:13px 30px;font-family:var(--display);font-weight:400;letter-spacing:.02em}
 .win{background:rgba(43,35,32,.35)}
@@ -154,6 +169,8 @@ body.demo .prog,body.demo .clock,body.demo .lvl,body.demo .tools{visibility:hidd
 .eqbig{font:400 20px var(--display);margin:0;letter-spacing:.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.win-card,.bigstars svg{animation:none}.bar i{transition:none}}
 </style>
+</head>
+<body>
 
 <div class="app">
   <div class="top">
@@ -200,6 +217,7 @@ body.demo .prog,body.demo .clock,body.demo .lvl,body.demo .tools{visibility:hidd
         <div><b data-t="how2t"></b><span data-t="how2"></span></div>
         <div><b data-t="how3t"></b><span data-t="how3"></span></div>
       </div>
+      <p class="foot" id="foot"></p>
     </div>
   </div>
 </div>
@@ -240,8 +258,15 @@ body.demo .prog,body.demo .clock,body.demo .lvl,body.demo .tools{visibility:hidd
 </div>
 <div id="fx" aria-hidden="true"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
 <script>
+/* Sin three.js o sin WebGL el juego no puede dibujar la granja: mostramos un aviso en lugar de una pantalla vacía. */
+(function(){let ok=false;try{const c=document.createElement("canvas");ok=!!(window.THREE&&window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){}
+  if(ok)return; const en=(navigator.language||"").startsWith("en"), d=document.createElement("div");
+  d.className="overlay"; d.style.cssText="background:var(--water);z-index:99";
+  d.innerHTML=`<div class="win-card" style="animation:none"><h2>${en?"Array Acres can't start":"Parcelas no puede arrancar"}</h2><p class="p">${window.THREE?(en?"This browser can't draw 3D (WebGL is off). Try Chrome, or turn on hardware acceleration in the browser settings.":"Este navegador no puede dibujar en 3D (WebGL está desactivado). Prueba con Chrome o activa la aceleración por hardware en la configuración del navegador."):(en?"The 3D engine didn't load. Check the internet connection and reload the page.":"No se ha cargado el motor 3D. Revisa la conexión a internet y vuelve a cargar la página.")}</p></div>`;
+  document.body.appendChild(d); throw new Error("Parcelas: no WebGL / three.js");})();
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function candidates(W,H,clues){
   const at=new Map(clues.map((c,k)=>[c.y*W+c.x,k]));
@@ -285,7 +310,7 @@ function generate(W,H,maxA,seed){
 
 /* ---------------- textos ---------------- */
 const T={
- es:{brand:"Parcelas",logoSub:"el huerto de las multiplicaciones",play:"Jugar",resume:"Seguir jugando",undo:"Deshacer",hint:"Pista",clear:"Vaciar",newFarm:"Otro huerto",
+ es:{foot:"Tu progreso se guarda solo en este navegador. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Código del juego</a>",brand:"Parcelas",logoSub:"el huerto de las multiplicaciones",play:"Jugar",resume:"Seguir jugando",undo:"Deshacer",hint:"Pista",clear:"Vaciar",newFarm:"Otro huerto",
   hintTitle:"Pista",mathTitle:"Cuentas del huerto",controls:"Arrastra sobre la tierra para marcar una parcela. Toca una parcela para quitarla. Toca un cartel para ver sus factores.",
   how1t:"1. Mira el cartel",how1:"Cada número dice cuántas plantas lleva su parcela.",
   how2t:"2. Marca la parcela",how2:"Arrastra un rectángulo: filas × columnas = el número del cartel.",
@@ -310,7 +335,7 @@ const T={
   says:{chicken:"¡cocorocó!",duck:"¡cuac cuac!",rabbit:"*snif snif*",pig:"¡oinc oinc!",kitten:"¡miau!",dog:"¡guau guau!",sheep:"¡beee!",horse:"¡iiijiii!"},
   newFriend:"¡Nuevo vecino en la granja: {a}!",friendsTitle:"Vecinos de la granja",
   crops:[["zanahoria","zanahorias"],["tomate","tomates"],["mazorca","mazorcas"],["calabaza","calabazas"],["berenjena","berenjenas"],["fresa","fresas"],["girasol","girasoles"],["col","coles"],["pimiento","pimientos"],["sandía","sandías"],["lechuga","lechugas"]]},
- en:{brand:"Array Acres",logoSub:"the multiplication farm",play:"Play",resume:"Keep playing",undo:"Undo",hint:"Hint",clear:"Clear",newFarm:"New farm",
+ en:{foot:"Your progress is saved only in this browser. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Game code</a>",brand:"Array Acres",logoSub:"the multiplication farm",play:"Play",resume:"Keep playing",undo:"Undo",hint:"Hint",clear:"Clear",newFarm:"New farm",
   hintTitle:"Hint",mathTitle:"Farm math",controls:"Drag across the soil to mark a plot. Tap a plot to remove it. Tap a sign to see its factors.",
   how1t:"1. Read the sign",how1:"Each number tells how many plants go in its plot.",
   how2t:"2. Mark the plot",how2:"Drag a rectangle: rows × columns = the number on the sign.",
@@ -867,7 +892,10 @@ function showGhost(){const r=rectOf(drag),j=judge(r);
   L.style.left=((v.x+1)/2*stage.clientWidth)+"px";L.style.top=Math.max(40,(1-v.y)/2*stage.clientHeight-6)+"px";}
 function hideGhost(){if(ghost&&ghost.parent)ghost.parent.remove(ghost);$("ghostLabel").hidden=true;}
 let toastT=0;function toast(msg){const el=$("toast");el.textContent=msg;el.hidden=false;el.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.hidden=true,300);},2600);}
-addEventListener("keydown",e=>{if(e.key.toLowerCase()==="z"&&$("menu").hidden)undo();if(e.key==="h")useHint();if(e.key==="Escape")openMenu();});
+addEventListener("keydown",e=>{const free=$("menu").hidden&&$("win").hidden&&$("album").hidden&&$("worldDone").hidden;
+  if(e.key==="Escape"){if(!$("album").hidden){$("album").hidden=true;return;}if(!$("worldDone").hidden){$("worldDone").hidden=true;return;}if(free)openMenu();return;}
+  if(!free||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key.toLowerCase()==="z")undo();if(e.key.toLowerCase()==="h")useHint();});
 function undo(){if(!S.hist.length||S.won)return;S.plots.forEach(removePlot);S.plots=S.hist.pop();S.plots.forEach(attachPlot);sfx("remove");refresh();}
 
 /* ---------------- sonido ---------------- */
@@ -922,6 +950,7 @@ menuL=firstOpen(menuD);
 const TROPHY=`<svg class="tro" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H4v1a4 4 0 0 0 4 4M17 5h3v1a4 4 0 0 1-4 4M10 14h4v3h-4zM8 17h8v4H8z" fill="#FFCC33" stroke="#B9850A" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 function renderMenu(){
   $("logo").innerHTML=`${t("brand")}<small>${t("logoSub")}</small>`;
+  $("foot").innerHTML=t("foot");
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("diffs").innerHTML=DIFFS.map((D,d)=>{const mx=Math.max(...D.levels.map(l=>l[2]));const got=D.levels.filter((_,i)=>stars[d+"-"+i]).length;
     return `<button class="diff" data-d="${d}" aria-pressed="${d===menuD}"><div class="pip">${[0,1,2,3,4].map(i=>`<i class="${i<=d?"on":""}"></i>`).join("")}</div><b>${T[lang].diff[d]}</b><span>${D.levels[0][0]}×${D.levels[0][1]} – ${D.levels.at(-1)[0]}×${D.levels.at(-1)[1]}<br>${t("upTo",{n:mx})}</span><span>${worldDone[d]?TROPHY:""} ${got}/${NL}</span></button>`;}).join("");
@@ -936,6 +965,7 @@ function renderMenu(){
 }
 function texts(){
   document.documentElement.lang=lang==="en"?"en-US":"es";
+  document.title=lang==="en"?"Array Acres · Parcelas":"Parcelas · Array Acres";
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
   $("brand").textContent=t("brand"); $("langBtn").textContent=lang==="es"?"EN":"ES";
   $("nextBtn").textContent=t("next")+" →"; $("againBtn").textContent=t("again"); $("winMenuBtn").textContent=t("menu");

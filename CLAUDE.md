@@ -1,6 +1,13 @@
-# Parcelas / Array Acres: resumen técnico
+# Parcelas / Array Acres — contexto para Claude
 
-Juego de matemáticas para practicar arrays de multiplicación (filas × columnas). Es una sola página HTML autónoma, sin servidor, en español y en inglés americano. Archivo principal: `parcelas-array-acres.html`. Un prototipo anterior (Sokoban con cubos) está en `arraban-sokoban.html`.
+Juego de matemáticas para practicar arrays de multiplicación (filas × columnas). Es una sola página HTML autónoma, sin servidor, en español y en inglés americano. Lo crea Xavi, maestro en San Francisco; habla con él en **español**.
+
+## Cómo se trabaja
+
+- Todo el juego está en `index.html` (lo sirve **GitHub Pages** desde `main`, carpeta raíz). No hay build: se edita directamente.
+- `vendor/three.min.js` es three.js r128 (licencia MIT en `vendor/three-LICENSE.txt`). Se carga primero la copia local y, si falta (por ejemplo, al publicar solo `index.html` como artifact de claude.ai), la de cdnjs.
+- Después de cada cambio: `CHROME=/usr/bin/google-chrome python3 tests/smoke.py` (necesita `pip install playwright`). Con `SHOTS=/carpeta` guarda capturas. No necesita internet.
+- `extras/arraban-sokoban.html` es el primer prototipo (Sokoban de cubos); no forma parte del juego.
 
 ## Idea del juego
 
@@ -16,11 +23,14 @@ Cómo se juega:
 ## Tecnología
 
 - HTML, CSS y JavaScript en un único archivo, sin build.
-- three.js r128 (cdnjs). Cámara ortográfica, sombras suaves y materiales planos (`MeshLambertMaterial`). Todo el aspecto low-poly sale de cajas (`BoxGeometry`) con geometrías y materiales cacheados.
+- three.js r128 (`vendor/`, con cdnjs de reserva). Cámara ortográfica, sombras suaves y materiales planos (`MeshLambertMaterial`). Todo el aspecto low-poly sale de cajas (`BoxGeometry`) con geometrías y materiales cacheados.
 - Fuentes de Google Fonts: Lilita One (títulos) y Nunito (texto).
 - Sonido con Web Audio (osciladores, sin archivos de audio).
 - Estado guardado en `localStorage` con prefijo `acres-`: `lang`, `sound`, `stars2`, `barn`, `album`, `worldDone`, `menuD`.
-- Como artefacto publicado funciona porque cdnjs y Google Fonts están permitidos. Abierto como archivo local necesita internet para cargarlos.
+- Si no hay three.js o el navegador no tiene WebGL, un bloque al principio del script muestra un aviso bilingüe y detiene el resto.
+- Sin internet funciona todo salvo las fuentes de Google (usa las de reserva del sistema).
+- El menú tiene un pie (`foot`) que dice que el progreso se guarda en el navegador y enlaza al repositorio. El título de la pestaña cambia con el idioma.
+- Teclado: Z deshacer, H pista y Esc menú solo funcionan cuando no hay una ventana abierta; Esc cierra el álbum o el trofeo.
 
 ## Generador de puzles (motor)
 
@@ -65,7 +75,7 @@ Cuatro funciones al principio del script:
 
 ## Limitaciones conocidas
 
-- Probado solo en un navegador automático (Chromium sin GPU) y en tamaño de móvil simulado. No se probó en tabletas reales.
+- Probado en Chrome sin pantalla (SwiftShader) y en tamaño de móvil simulado. Falta probarlo en los Chromebooks de clase.
 - Los tableros grandes de Hacienda tienen miles de piezas, así que un dispositivo antiguo puede ir lento.
 - El progreso es por navegador y por dispositivo. Al cambiar de cuenta, de navegador o de dispositivo se empieza de cero.
 - Cambiar la lista de niveles `DIFFS` o el tamaño del margen altera las partidas guardadas. Conviene cambiar la clave `stars2` si se rehacen los niveles.
@@ -76,7 +86,3 @@ Cuatro funciones al principio del script:
 - Modo "construye": dado un número, el alumno elige cuántas formaciones distintas hay antes de colocarlas.
 - Retos de división (reparte 12 en 3 filas) y de propiedad distributiva (un array partido en dos).
 - Informe para el profesor con las estrellas y las formaciones del álbum de cada alumno. Para eso haría falta guardar los datos fuera del navegador.
-
-## Cómo retomarlo en otra cuenta
-
-Adjunta `parcelas-array-acres.html` y este resumen en un chat nuevo y pide, por ejemplo: "Publica este juego como artefacto sin cambiar nada" o "Parte de este archivo y añade…". Todo el código está en ese único archivo.
