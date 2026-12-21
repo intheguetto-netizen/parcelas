@@ -137,7 +137,70 @@ async def t_gfx(b):
     check(await page.evaluate("gfx==='hi'&&localStorage.getItem('acres-gfx')==='\"hi\"'"), "menú: el botón de gráficos cambia y se recuerda")
     await ctx.close()
 
-TESTS = [t_input, t_tuto_music, t_gfx]
+async def t_classes(b):
+    ctx, page, errs = await new_page(b, storage=[["acres-tuto", "true"]])
+    check(await page.is_visible("#who input.ini"), "clases: el menú pregunta quién juega")
+    await page.fill("#who input.ini", "abc"); await page.fill("#who input.cls", "")
+    await page.click("#who button[type=submit]"); await page.wait_for_timeout(200)
+    check(await page.evaluate("DB.cur==='-_ABC'"), "clases: entra con 3 letras")
+    await page.click("#playBtn"); await page.wait_for_timeout(600)
+    # un fallo (parcela demasiado grande) y luego resolver
+    big = await page.evaluate("""(()=>{const c=S.clues[0];for(let w=1;w<=S.W;w++)for(let h=1;h<=S.H;h++)for(let x=0;x+w<=S.W;x++)for(let y=0;y+h<=S.H;y++){const r={x,y,w,h};if(w*h!==c.n&&inR(c,r)&&S.clues.filter(q=>inR(q,r)).length===1)return r;}})()""")
+    await page.evaluate(f"place({json.dumps(big)})")
+    await page.evaluate("S.rects.forEach(R=>place({...R}))"); await page.wait_for_timeout(5500)
+    rec = await page.evaluate("DB.players['-_ABC']")
+    check(rec["stars"].get("0-0", 0) >= 1 and rec["wins"] == 1 and len(rec["miss"]) == 1, f"clases: se guardan estrellas, granjas y fallos ({rec['stars']}, miss {rec['miss']})")
+    # maestro: crear cuenta y clase
+    await page.click("#winMenuBtn"); await page.wait_for_timeout(300)
+    await page.click("#teachBtn"); await page.wait_for_timeout(200)
+    await page.click("#tBody >> text=Crear cuenta de maestro")
+    q = await page.evaluate("TQ.x*TQ.y"); await page.fill("#tBody input", str(q)); await page.keyboard.press("Enter"); await page.wait_for_timeout(200)
+    ins = page.locator("#tBody input")
+    await ins.nth(0).fill("Xavi"); await ins.nth(1).fill("prueba1"); await ins.nth(2).fill("prueba1"); await page.keyboard.press("Enter")
+    await page.wait_for_timeout(1500)
+    await page.fill("#tBody input[maxlength='30']", "3.º B"); await page.keyboard.press("Enter"); await page.wait_for_timeout(300)
+    code = await page.evaluate("DB.teachers[0].classes[0].code")
+    check(len(code) == 4, f"maestros: cuenta y clase creadas (código {code})")
+    await shot(page, "maestros-panel")
+    await page.click("#tBody button:has-text(\"Cerrar\")"); await page.wait_for_timeout(200)
+    # el alumno se une a la clase y entrega su progreso
+    await page.click("#who button:has-text(\"Mi clase\")")
+    await page.fill("#mcBody input.cls", code); await page.keyboard.press("Enter"); await page.wait_for_timeout(200)
+    check(await page.evaluate(f"DB.cur==='{code}_ABC'&&DB.players['{code}_ABC'].stars['0-0']>=1&&!DB.players['-_ABC']"), "alumno: al unirse a la clase conserva su progreso")
+    async with page.expect_download() as dl:
+        await page.click("#mcBody button:has-text(\"Entregar mi progreso\")")
+    path = tempfile.mktemp(suffix=".json"); await (await dl.value).save_as(path)
+    await shot(page, "mi-clase")
+    check(not errs, f"clases: sin errores {errs[:3]}")
+    await ctx.close()
+    # otro ordenador: el maestro carga el archivo
+    ctx, page, errs = await new_page(b, storage=[["acres-tuto", "true"]])
+    await page.evaluate("DB.teachers.push({id:'tx',name:'Xavi',classes:[{code:'%s',name:'3.º B'}],s:'00',h:'x'});saveDB()" % code)
+    await page.evaluate("TS={role:'teacher',tid:'tx'};openTeacher()")
+    await page.set_input_files("#tBody input[type=file]", path); await page.wait_for_timeout(500)
+    row = await page.inner_text("#tBody tbody >> nth=1")
+    check("ABC" in row and "×" in row, f"maestros: el archivo del alumno aparece con sus números difíciles ({row.strip()[:80]})")
+    async with page.expect_download() as dl:
+        await page.click("#tBody button:has-text(\"Descargar CSV\")")
+    csv = open(await (await dl.value).path(), encoding="utf-8-sig").read()
+    check("ABC" in csv and "Números difíciles" in csv, "maestros: CSV con los alumnos")
+    await shot(page, "maestros-alumnos")
+    # el alumno sigue en otro Chromebook cargando su archivo
+    await page.evaluate("closeTeacher()"); await page.fill("#who input.ini", "ABC"); await page.fill("#who input.cls", code)
+    await page.click("#who button[type=submit]"); await page.wait_for_timeout(200)
+    check(await page.evaluate("stars['0-0']>=1"), "alumno: en otro Chromebook recupera su progreso con el mismo nombre y clase")
+    # contraseña incorrecta
+    await page.evaluate("TS=null;openTeacher()"); await page.fill("#tBody input[type=password]", "nope"); await page.keyboard.press("Enter"); await page.wait_for_timeout(2500)
+    check(await page.evaluate("!TS") and "incorrecta" in await page.inner_text("#tBody"), "maestros: contraseña incorrecta no entra")
+    check(not errs, f"clases 2: sin errores {errs[:3]}")
+    await ctx.close()
+    # progreso de la versión anterior → "Jugar sin nombre"
+    ctx, page, errs = await new_page(b, storage=[["acres-stars2", '{"0-0":3,"0-1":2}'], ["acres-barn", "40"]])
+    await page.click("#who >> text=Jugar sin nombre"); await page.wait_for_timeout(200)
+    check(await page.evaluate("stars['0-1']===2&&barnTotal===40"), "migración: el progreso antiguo pasa a «Jugar sin nombre»")
+    await ctx.close()
+
+TESTS = [t_input, t_tuto_music, t_gfx, t_classes]
 
 async def main():
     only = sys.argv[1:]

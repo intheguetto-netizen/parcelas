@@ -159,6 +159,35 @@ body.demo .view{visibility:hidden}
 @media (max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
 .how div{background:var(--paper-2);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4;display:grid;gap:4px}
 .how b{font:400 16px var(--display);color:var(--green-d);letter-spacing:.01em}
+.linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--green-d);text-decoration:underline;cursor:pointer}
+.who{display:grid;gap:8px;justify-items:center;background:var(--paper-2);border-radius:16px;padding:10px 12px}
+.wtitle{font:400 20px var(--display);letter-spacing:.01em}
+.prow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;justify-content:center}
+.prow.me{align-items:center}
+.tfield{display:grid;gap:3px;font-size:12px;color:var(--muted);text-align:left}
+.inp{font:800 16px var(--body);color:var(--ink);border:2px solid rgba(43,35,32,.18);border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+.inp:focus{outline:3px solid var(--yellow);border-color:var(--ink)}
+.inp.ini{width:84px;text-transform:uppercase;letter-spacing:.2em;font:400 22px var(--display);text-align:center}
+.inp.cls{width:120px;text-transform:uppercase;letter-spacing:.15em}
+.badge-ini{font:400 22px var(--display);letter-spacing:.12em;background:var(--yellow);box-shadow:0 3px 0 var(--yellow-d);border-radius:10px;padding:2px 10px}
+.pwho{font-size:14px}
+.pmsg{margin:0;color:var(--red-d);font-size:13px;min-height:0}
+.pmsg:empty{display:none}
+.chunk.sm{font-size:14px;padding:7px 11px}
+.chunk.r{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red-d)}
+.win-card.wide{width:min(860px,100%);text-align:left}
+.tbody{display:grid;gap:10px}
+.tbody h2{text-align:center}
+.tbody h3{margin:6px 0 0;font:400 19px var(--display);letter-spacing:.01em}
+.tform{display:grid;gap:10px;max-width:360px}
+.tmsg{margin:0;padding:8px 12px;border-radius:10px;background:#E4F5DF;color:var(--green-d);font-size:14px}
+.tmsg.bad{background:#FCE3E0;color:var(--red-d)}
+.twrap{overflow-x:auto}
+.tt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tt th{font:900 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 8px}
+.tt td{padding:5px 8px;border-top:2px dashed var(--paper-2)}
+.tt .r{text-align:right}.tt .ini{font:400 18px var(--display);letter-spacing:.12em}.tt .code{letter-spacing:.12em}
+.cta #howBtn{font:900 16px var(--body);letter-spacing:0;padding:10px 16px}
 .foot{margin:0;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
 .foot a{color:var(--green-d)}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -221,6 +250,7 @@ body.demo .view{visibility:hidden}
   <div class="menu-card">
     <h1 class="logo" id="logo"></h1>
     <div class="panel">
+      <div class="who" id="who"></div>
       <div class="langs"><button class="chunk" data-lang="es">Español</button><button class="chunk" data-lang="en">English (US)</button><button class="chunk" id="gfxBtn"></button></div>
       <div class="diffs" id="diffs"></div>
       <div class="wprog" id="wprog"></div>
@@ -231,7 +261,7 @@ body.demo .view{visibility:hidden}
         <div><b data-t="how2t"></b><span data-t="how2"></span></div>
         <div><b data-t="how3t"></b><span data-t="how3"></span></div>
       </div>
-      <p class="foot" id="foot"></p>
+      <p class="foot"><span id="foot"></span> · <button class="linkbtn" id="teachBtn" data-t="t_title"></button></p>
     </div>
   </div>
 </div>
@@ -270,6 +300,8 @@ body.demo .view{visibility:hidden}
     <div class="cta"><button class="chunk g" id="wdNext"></button><button class="chunk b" id="wdAlbum"></button><button class="chunk" id="wdClose"></button></div>
   </div>
 </div>
+<div class="overlay win" id="myclass" hidden><div class="win-card wide"><div class="tbody" id="mcBody"></div></div></div>
+<div class="overlay win" id="teach" hidden><div class="win-card wide"><div class="tbody" id="tBody"></div></div></div>
 <div id="fx" aria-hidden="true"></div>
 
 <script src="vendor/three.min.js"></script>
@@ -324,7 +356,20 @@ function generate(W,H,maxA,seed){
 
 /* ---------------- textos ---------------- */
 const T={
- es:{gfx:"Gráficos",gfx_auto:"automático",gfx_hi:"bonitos",gfx_lo:"ligeros",gfxAuto:"He puesto los gráficos ligeros para que el juego vaya más fluido.",musicOn:"Poner música",musicOff:"Quitar música",howBtn:"Cómo se juega",tapTip:"Truco: también puedes tocar una esquina y luego la esquina opuesta.",pickTip:"Ahora toca la esquina opuesta",zoomIn:"Acercar",zoomOut:"Alejar",turnFarm:"Dar la vuelta a la granja",foot:"Tu progreso se guarda solo en este navegador. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Código del juego</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.es\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Parcelas",logoSub:"el huerto de las multiplicaciones",play:"Jugar",resume:"Seguir jugando",undo:"Deshacer",hint:"Pista",clear:"Vaciar",newFarm:"Otro huerto",
+ es:{p_who:"¿Quién juega?",p_ini:"Tus 3 letras",p_cls:"Código de clase",p_cls_ph:"(si tienes)",p_enter:"Entrar",p_guest:"Jugar sin nombre",p_guest_on:"Jugando sin nombre",p_change:"Cambiar",p_bad_ini:"Escribe 3 letras (tus iniciales).",
+my_class:"Mi clase",cls_in:"Estás en la clase {c}.",cls_none:"Todavía no estás en ninguna clase.",cls_bad:"El código de clase tiene 4 letras.",cls_join:"Unirme",cls_joined:"¡Bienvenido a {c}! Tu progreso viene contigo.",
+cls_send_note:"Al terminar, pulsa «Entregar mi progreso» y sube el archivo a Google Classroom. Para seguir en otro Chromebook, carga ese mismo archivo allí.",cls_send:"Entregar mi progreso",cls_load:"Cargar mi progreso",cls_sent:"Archivo descargado. Súbelo a Google Classroom.",
+cls_loaded:"¡Progreso cargado!",cls_loaded_other:"Archivo cargado, pero era de otro jugador.",file_bad:"Ese archivo no es de Parcelas.",file_tamper:"Ese archivo se ha cambiado a mano y no se puede cargar.",
+t_title:"Maestros",t_none:"En este ordenador todavía no hay cuentas de maestro.",t_login_note:"Elige tu cuenta y escribe tu contraseña.",t_who:"Cuenta",t_pw:"Contraseña",t_pw2:"Repite la contraseña",t_new:"Crear cuenta de maestro",t_forgot:"He olvidado la contraseña",
+t_adult:"Para seguir, resuelve: {q} =",t_adult_bad:"No es correcto. Prueba otra vez.",continue:"Seguir",back:"Volver",t_name:"Tu nombre",t_create:"Crear cuenta",t_save:"Guardar",t_pw_short:"La contraseña necesita al menos 4 caracteres.",t_pw_diff:"Las contraseñas no coinciden.",
+t_pw_reset:"Contraseña cambiada.",t_forgot_note:"Elige la cuenta y escribe una contraseña nueva.",t_welcome:"¡Hola, {n}! Crea tu primera clase.",t_no_crypto:"Este navegador no puede guardar contraseñas de forma segura. Ábrelo en Chrome.",bad_pass:"Contraseña incorrecta.",
+t_admin:"Administrador",t_hello:"Hola, {n}",t_logout:"Salir",t_help:"1. Crea una clase y da a tus alumnos su código de 4 letras. 2. Cada alumno entra con sus 3 letras y ese código. Al terminar, en «Mi clase» pulsa «Entregar mi progreso» y sube el archivo a Google Classroom. 3. Descarga esos archivos y cárgalos aquí (puedes elegir varios a la vez).",
+t_classes:"Mis clases",t_allclasses:"Todas las clases",t_cls_name:"Clase",t_cls_code:"Código",t_cls_n:"Alumnos",t_cls_owner:"Maestro",t_no_cls:"Todavía no tienes clases. Crea una abajo.",t_no_cls_adm:"No hay clases en este ordenador.",
+t_cls_ph:"Nombre de la clase (por ejemplo, 3.º B)",t_cls_new:"Crear clase",t_cls_made:"Clase «{n}» creada. Código: {c}",t_cls_gone:"Clase {c} borrada.",t_students:"Alumnos",t_filter_all:"Todas mis clases",t_nocls:"Sin clase",
+t_load:"Cargar archivos",t_csv:"Descargar CSV",t_backup:"Copia de seguridad",t_loaded:"Alumnos cargados: {n}.",t_tamper_n:"{n} archivos cambiados a mano (no se cargan).",t_bad_n:"{n} archivos no son de Parcelas.",t_no_students:"Todavía no hay alumnos aquí. Carga sus archivos.",
+t_ini:"Alumno",t_levels:"Niveles",t_stars:"Estrellas",t_hints:"Pistas",t_errors:"Fallos",t_hard:"Números difíciles",t_last:"Último día",t_wins:"Granjas resueltas",t_minutes:"Minutos",
+t_hard_note:"Números difíciles: los carteles en los que más se equivoca, con la forma que más prueba. Por ejemplo, «24 (3×6)» quiere decir que con el 24 suele marcar 3 × 6 = 18.",
+t_teachers:"Cuentas de maestro",t_teacher_gone:"Cuenta de {n} borrada.",del:"Borrar",del_sure:"¿Seguro?",deleted:"{ini} borrado.",gfx:"Gráficos",gfx_auto:"automático",gfx_hi:"bonitos",gfx_lo:"ligeros",gfxAuto:"He puesto los gráficos ligeros para que el juego vaya más fluido.",musicOn:"Poner música",musicOff:"Quitar música",howBtn:"Cómo se juega",tapTip:"Truco: también puedes tocar una esquina y luego la esquina opuesta.",pickTip:"Ahora toca la esquina opuesta",zoomIn:"Acercar",zoomOut:"Alejar",turnFarm:"Dar la vuelta a la granja",foot:"Tu progreso se guarda solo en este navegador. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Código del juego</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/deed.es\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Parcelas",logoSub:"el huerto de las multiplicaciones",play:"Jugar",resume:"Seguir jugando",undo:"Deshacer",hint:"Pista",clear:"Vaciar",newFarm:"Otro huerto",
   hintTitle:"Pista",mathTitle:"Cuentas del huerto",controls:"Arrastra sobre la tierra, o toca una esquina y luego la opuesta, para marcar una parcela. Toca una parcela para quitarla y un cartel para ver sus factores. Teclado: flechas y Espacio marcan, Supr quita, Tab va de cartel en cartel, + y − hacen zoom, G da la vuelta.",
   how1t:"1. Mira el cartel",how1:"Cada número dice cuántas plantas lleva su parcela.",
   how2t:"2. Marca la parcela",how2:"Arrastra un rectángulo: filas × columnas = el número del cartel.",
@@ -349,7 +394,20 @@ const T={
   says:{chicken:"¡cocorocó!",duck:"¡cuac cuac!",rabbit:"*snif snif*",pig:"¡oinc oinc!",kitten:"¡miau!",dog:"¡guau guau!",sheep:"¡beee!",horse:"¡iiijiii!"},
   newFriend:"¡Nuevo vecino en la granja: {a}!",friendsTitle:"Vecinos de la granja",
   crops:[["zanahoria","zanahorias"],["tomate","tomates"],["mazorca","mazorcas"],["calabaza","calabazas"],["berenjena","berenjenas"],["fresa","fresas"],["girasol","girasoles"],["col","coles"],["pimiento","pimientos"],["sandía","sandías"],["lechuga","lechugas"]]},
- en:{gfx:"Graphics",gfx_auto:"auto",gfx_hi:"fancy",gfx_lo:"light",gfxAuto:"Switched to light graphics so the game runs more smoothly.",musicOn:"Music on",musicOff:"Music off",howBtn:"How to play",tapTip:"Tip: you can also tap one corner and then the opposite corner.",pickTip:"Now tap the opposite corner",zoomIn:"Zoom in",zoomOut:"Zoom out",turnFarm:"Turn the farm around",foot:"Your progress is saved only in this browser. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Game code</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Array Acres",logoSub:"the multiplication farm",play:"Play",resume:"Keep playing",undo:"Undo",hint:"Hint",clear:"Clear",newFarm:"New farm",
+ en:{p_who:"Who's playing?",p_ini:"Your 3 letters",p_cls:"Class code",p_cls_ph:"(if you have one)",p_enter:"Go",p_guest:"Play without a name",p_guest_on:"Playing without a name",p_change:"Switch",p_bad_ini:"Type 3 letters (your initials).",
+my_class:"My class",cls_in:"You're in class {c}.",cls_none:"You're not in a class yet.",cls_bad:"The class code has 4 letters.",cls_join:"Join",cls_joined:"Welcome to {c}! Your progress comes with you.",
+cls_send_note:"When you finish, press \"Hand in my progress\" and upload the file to Google Classroom. To keep playing on another Chromebook, load that same file there.",cls_send:"Hand in my progress",cls_load:"Load my progress",cls_sent:"File downloaded. Upload it to Google Classroom.",
+cls_loaded:"Progress loaded!",cls_loaded_other:"File loaded, but it belonged to another player.",file_bad:"That isn't an Array Acres file.",file_tamper:"That file was edited by hand and can't be loaded.",
+t_title:"Teachers",t_none:"There are no teacher accounts on this computer yet.",t_login_note:"Choose your account and type your password.",t_who:"Account",t_pw:"Password",t_pw2:"Repeat the password",t_new:"Create teacher account",t_forgot:"I forgot my password",
+t_adult:"To continue, solve: {q} =",t_adult_bad:"Not quite. Try again.",continue:"Continue",back:"Back",t_name:"Your name",t_create:"Create account",t_save:"Save",t_pw_short:"The password needs at least 4 characters.",t_pw_diff:"The passwords don't match.",
+t_pw_reset:"Password changed.",t_forgot_note:"Choose the account and type a new password.",t_welcome:"Hi, {n}! Create your first class.",t_no_crypto:"This browser can't store passwords safely. Open it in Chrome.",bad_pass:"Wrong password.",
+t_admin:"Administrator",t_hello:"Hi, {n}",t_logout:"Log out",t_help:"1. Create a class and give your students its 4-letter code. 2. Each student logs in with their 3 letters and that code. When they finish, in \"My class\" they press \"Hand in my progress\" and upload the file to Google Classroom. 3. Download those files and load them here (you can pick several at once).",
+t_classes:"My classes",t_allclasses:"All classes",t_cls_name:"Class",t_cls_code:"Code",t_cls_n:"Students",t_cls_owner:"Teacher",t_no_cls:"You have no classes yet. Create one below.",t_no_cls_adm:"There are no classes on this computer.",
+t_cls_ph:"Class name (for example, 3rd B)",t_cls_new:"Create class",t_cls_made:"Class \"{n}\" created. Code: {c}",t_cls_gone:"Class {c} deleted.",t_students:"Students",t_filter_all:"All my classes",t_nocls:"No class",
+t_load:"Load files",t_csv:"Download CSV",t_backup:"Backup",t_loaded:"Students loaded: {n}.",t_tamper_n:"{n} files were edited by hand (not loaded).",t_bad_n:"{n} files aren't Array Acres files.",t_no_students:"No students here yet. Load their files.",
+t_ini:"Student",t_levels:"Levels",t_stars:"Stars",t_hints:"Hints",t_errors:"Misses",t_hard:"Tricky numbers",t_last:"Last day",t_wins:"Farms solved",t_minutes:"Minutes",
+t_hard_note:"Tricky numbers: the signs they miss most often, with the shape they try most. For example, \"24 (3×6)\" means that for 24 they often mark 3 × 6 = 18.",
+t_teachers:"Teacher accounts",t_teacher_gone:"{n}'s account deleted.",del:"Delete",del_sure:"Sure?",deleted:"{ini} deleted.",gfx:"Graphics",gfx_auto:"auto",gfx_hi:"fancy",gfx_lo:"light",gfxAuto:"Switched to light graphics so the game runs more smoothly.",musicOn:"Music on",musicOff:"Music off",howBtn:"How to play",tapTip:"Tip: you can also tap one corner and then the opposite corner.",pickTip:"Now tap the opposite corner",zoomIn:"Zoom in",zoomOut:"Zoom out",turnFarm:"Turn the farm around",foot:"Your progress is saved only in this browser. · <a href=\"https://github.com/intheguetto-netizen/parcelas\" target=\"_blank\" rel=\"noopener\">Game code</a> · <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>",brand:"Array Acres",logoSub:"the multiplication farm",play:"Play",resume:"Keep playing",undo:"Undo",hint:"Hint",clear:"Clear",newFarm:"New farm",
   hintTitle:"Hint",mathTitle:"Farm math",controls:"Drag across the soil, or tap one corner and then the opposite one, to mark a plot. Tap a plot to remove it and a sign to see its factors. Keyboard: arrows and Space mark, Delete removes, Tab jumps between signs, + and − zoom, G turns the farm.",
   how1t:"1. Read the sign",how1:"Each number tells how many plants go in its plot.",
   how2t:"2. Mark the plot",how2:"Drag a rectangle: rows × columns = the number on the sign.",
@@ -385,6 +443,189 @@ const seedOf=(d,l)=>DIFFS[d].levels[l][3];
 const NL=15, gIndex=(d,l)=>d*NL+l;
 let stars=store.get("stars2",{}), sound=store.get("sound",true), barnTotal=store.get("barn",0), album=new Set(store.get("album",[])), worldDone=store.get("worldDone",{});
 let ALBUM_ALL=[];for(let r=1;r<=12;r++)for(let c=1;c<=12;c++)if(r*c>=2&&r*c<=48)ALBUM_ALL.push(r+"x"+c);
+/* =====================================================================
+   JUGADORES, CLASES Y MAESTROS — sin servidor, igual que Samurai Pizza y ¡Que Quepa!
+   - Cada alumno entra con 3 letras (+ código de clase opcional de 4 letras). Su progreso se guarda en
+     localStorage["acres-db"].players[id] (id = CLASE_INI, o -_INI sin clase). "Jugar sin nombre" usa DB.guest.
+   - Registro: {id,ini,cls,stars,album,barn,worldDone,wins,hints,errors,secs,at,miss}
+     miss[n] = {c: veces que se equivocó con un cartel n, s: {"3x6": veces}} → «números difíciles» en el panel.
+   - El alumno entrega su progreso como archivo (Google Classroom) y puede cargarlo en otro Chromebook.
+   - Maestros: cuentas por ordenador con contraseña PBKDF2 + sal; crear cuenta pide una multiplicación 3×2 cifras.
+   - Administrador: ADMIN_KEY, la misma contraseña de administrador que Samurai Pizza y ¡Que Quepa!.
+   ===================================================================== */
+const ADMIN_KEY='pbkdf2$210000$205baca85b8c93ba8f7eb18e92cb37db$cdd0f76fa4c894a2d35e02deb986fc8b03f291d291460962754603b26e156069';
+const PW_ITER=100000, FILE_SEED=51123, DBKEY="acres-db";
+const hexOf=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function pbkdf2(pw,saltHex,it){const enc=new TextEncoder(),salt=new Uint8Array(saltHex.match(/../g).map(h=>parseInt(h,16)));
+  const key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return hexOf(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},key,256));}
+const canCrypto=()=>!!(window.crypto&&crypto.subtle);
+async function isAdminPw(pw){if(!pw||!canCrypto())return false;try{const [,it,salt,h]=ADMIN_KEY.split('$');return await pbkdf2(pw,salt,+it)===h;}catch(e){return false;}}
+async function makePw(pw){const s=hexOf(crypto.getRandomValues(new Uint8Array(16)));return {s,h:await pbkdf2(pw,s,PW_ITER)};}
+async function checkPw(tc,pw){try{return !!(tc&&tc.s&&tc.h)&&await pbkdf2(pw,tc.s,PW_ITER)===tc.h;}catch(e){return false;}}
+function qhash(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
+const sigOf=list=>qhash(JSON.stringify(list),FILE_SEED);
+const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const normIni=s=>String(s||"").toUpperCase().normalize("NFD").replace(/[^A-Z0-9]/g,"").slice(0,3);
+const normCls=s=>String(s||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);
+
+/* ---------- base de datos ---------- */
+function blankRec(ini,cls){return {id:(cls||"-")+"_"+ini,ini,cls:cls||"",stars:{},album:[],barn:0,worldDone:{},wins:0,hints:0,errors:0,secs:0,at:0,miss:{}};}
+function normRec(r){const b=blankRec(r.ini||"",r.cls||"");for(const k in b)if(r[k]!=null&&typeof r[k]===typeof b[k])b[k]=r[k];b.id=(b.cls||"-")+"_"+b.ini;
+  b.album=Array.isArray(r.album)?r.album.filter(k=>ALBUM_ALL.includes(k)):[];return b;}
+function mergeRec(a,b){if(!a)return normRec(b);if(!b)return normRec(a);a=normRec(a);b=normRec(b);const m=blankRec(a.ini,a.cls);
+  for(const k of new Set([...Object.keys(a.stars),...Object.keys(b.stars)]))m.stars[k]=Math.max(a.stars[k]||0,b.stars[k]||0);
+  m.album=[...new Set([...a.album,...b.album])];Object.assign(m.worldDone,a.worldDone,b.worldDone);
+  for(const k of["barn","wins","hints","errors","secs","at"])m[k]=Math.max(a[k],b[k]);m.miss=(a.wins>=b.wins?a:b).miss;return m;}
+function loadDB(){for(const k of[DBKEY,DBKEY+"_bak"]){const d=store.get(k.replace("acres-",""),null);if(d&&d.v===1&&d.players)return Object.assign({teachers:[],lastCls:"",cur:null},d);}
+  // primera vez con esta versión: el progreso anterior (acres-stars2, ...) pasa a "Jugar sin nombre"
+  const g=normRec({ini:"",stars:store.get("stars2",{}),album:store.get("album",[]),barn:store.get("barn",0),worldDone:store.get("worldDone",{})});
+  return {v:1,players:{},teachers:[],guest:g,lastCls:"",cur:null};}
+let DB=loadDB(); if(!DB.guest)DB.guest=blankRec("","");
+function saveDB(){try{const old=localStorage.getItem(DBKEY);if(old)localStorage.setItem(DBKEY+"_bak",old);}catch(e){}store.set("db",DB);}
+const curRec=()=>DB.cur&&DB.players[DB.cur]||DB.guest;
+function usePlayer(rec){stars=rec.stars;album=new Set(rec.album);barnTotal=rec.barn;worldDone=rec.worldDone;}
+function saveCur(){if(S.feria)return;const r=curRec();Object.assign(r,{stars,album:[...album],barn:barnTotal,worldDone,at:Date.now()});if(r!==DB.guest&&r.ini)DB.players[r.id]=r;saveDB();}
+function recWin(secs,hints,errors){if(S.feria)return;const r=curRec();r.wins++;r.secs+=Math.round(secs);r.hints+=hints;r.errors+=errors;}
+function recMiss(n,h,w){if(S.feria||!n)return;const r=curRec(),m=r.miss[n]||(r.miss[n]={c:0,s:{}}),k=h+"x"+w;m.c++;m.s[k]=(m.s[k]||0)+1;}
+function hardNums(r,k=3){return Object.entries(r.miss||{}).sort((a,b)=>b[1].c-a[1].c).slice(0,k).map(([n,m])=>{const sh=Object.entries(m.s).sort((a,b)=>b[1]-a[1])[0];return `${n} (${sh?sh[0].replace("x","×"):""})`;});}
+function login(ini,cls){ini=normIni(ini);cls=normCls(cls);if(ini.length!==3)return t("p_bad_ini");if(cls&&cls.length!==4)return t("cls_bad");
+  const id=(cls||"-")+"_"+ini;if(!DB.players[id])DB.players[id]=blankRec(ini,cls);DB.cur=id;if(cls)DB.lastCls=cls;saveDB();usePlayer(DB.players[id]);return null;}
+function logout(){saveCur();DB.cur=null;saveDB();usePlayer(DB.guest);}
+function playAsGuest(){DB.cur="guest";saveDB();usePlayer(DB.guest);}
+usePlayer(curRec());
+
+/* ---------- archivos ---------- */
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},500);}
+function playersFile(list,name){const players=JSON.parse(JSON.stringify(list));download(name,JSON.stringify({app:'parcelas',v:1,date:dstr(new Date()),sig:sigOf(players),data:{players}},null,1),'application/json');}
+function readPlayersFile(o){if(!o||o.app!=='parcelas'||!o.data||!Array.isArray(o.data.players))return -1;if(o.sig!==sigOf(o.data.players))return -2;let n=0;
+  for(const p of o.data.players){if(!p||!/^[A-Z0-9]{3}$/.test(p.ini||''))continue;const cls=normCls(p.cls);if(p.cls&&cls.length!==4)continue;
+    const r=normRec(Object.assign({},p,{cls}));DB.players[r.id]=mergeRec(DB.players[r.id],r);n++;}
+  saveDB();return n;}
+async function readFiles(files){const out={n:0,bad:0,tam:0};for(const f of files){let k=-1;try{k=readPlayersFile(JSON.parse(await f.text()));}catch(e){}if(k===-2)out.tam++;else if(k<0)out.bad++;else out.n+=k;}return out;}
+const safeName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'clase';
+
+/* ---------- clases ---------- */
+function allClasses(){return DB.teachers.flatMap(tc=>tc.classes.map(c=>({...c,owner:tc})));}
+function clsLabel(c){if(!c)return t("t_nocls");const k=allClasses().find(x=>x.code===c);return k&&k.name?`${k.name} · ${c}`:c;}
+function newClsCode(){const A='BCDFGHJKLMNPQRSTVWXZ',used=new Set([...allClasses().map(c=>c.code),...Object.values(DB.players).map(p=>p.cls)]);let c;
+  do{c='';for(let i=0;i<4;i++)c+=A[rnd(A.length)];}while(used.has(c));return c;}
+function el(tag,props,...kids){const e=document.createElement(tag);for(const [k,v] of Object.entries(props||{})){if(k==='on')for(const [ev,fn] of Object.entries(v))e.addEventListener(ev,fn);else if(k in e)e[k]=v;else e.setAttribute(k,v);}
+  for(const k of kids.flat())if(k!=null&&k!==false)e.append(k instanceof Node?k:String(k));return e;}
+const tbtn=(cls,label,fn,type='button')=>el('button',{className:'chunk sm '+cls,type,on:fn?{click:fn}:{}},label);
+const field=(label,input)=>el('label',{className:'tfield'},el('span',{},label),input);
+const focusSoon=e=>{setTimeout(()=>e.focus({preventScroll:true}),60);return e;};
+
+/* ---------- barra del jugador en el menú ---------- */
+function renderPlayer(){const box=$("who");box.innerHTML="";
+  if(!DB.cur){const ini=el('input',{className:'inp ini',maxLength:3,placeholder:"ABC",autocomplete:"off",spellcheck:false,"aria-label":t("p_ini")}),
+      cls=el('input',{className:'inp cls',maxLength:4,placeholder:t("p_cls_ph"),autocomplete:"off",spellcheck:false,value:DB.lastCls||"","aria-label":t("p_cls")});
+    ini.addEventListener("input",()=>{ini.value=normIni(ini.value);});cls.addEventListener("input",()=>{cls.value=normCls(cls.value);});
+    const msg=el('p',{className:'pmsg'});
+    box.append(el('b',{className:'wtitle'},t("p_who")),el('form',{className:'prow',on:{submit:e=>{e.preventDefault();audio();const bad=login(ini.value,cls.value);
+        if(bad){msg.textContent=bad;sfx("bad");return;}sfx("good");renderMenu();}}},
+      field(t("p_ini"),ini),field(t("p_cls"),cls),tbtn("g",t("p_enter"),null,"submit"),tbtn("",t("p_guest"),()=>{audio();playAsGuest();sfx("tick");renderMenu();})),msg);
+    if(!S.feria)focusSoon(ini);return;}
+  const r=curRec();
+  box.append(el('div',{className:'prow me'},el('span',{className:'badge-ini'},r.ini||"?"),
+    el('span',{className:'pwho'},r===DB.guest?t("p_guest_on"):(r.cls?clsLabel(r.cls):t("t_nocls"))),
+    r===DB.guest?null:tbtn("b",t("my_class"),openMyClass),tbtn("",t("p_change"),()=>{logout();sfx("tick");renderMenu();})));}
+
+/* ---------- «Mi clase» (alumno) ---------- */
+function openMyClass(){$("myclass").hidden=false;renderMyClass();}
+function renderMyClass(msg,bad){const r=curRec(),box=$("mcBody");box.innerHTML="";
+  box.append(el('h2',{},t("my_class")),el('p',{className:'p'},el('b',{},r.ini)," · ",r.cls?t("cls_in",{c:clsLabel(r.cls)}):t("cls_none")));
+  const code=el('input',{className:'inp cls',maxLength:4,placeholder:"BKRT",autocomplete:"off"});code.addEventListener("input",()=>{code.value=normCls(code.value);});
+  box.append(el('form',{className:'prow',on:{submit:e=>{e.preventDefault();const c=normCls(code.value);if(c.length!==4){sfx("bad");return renderMyClass(t("cls_bad"),true);}
+      if(c===r.cls)return renderMyClass(t("cls_in",{c:clsLabel(c)}));
+      saveCur();const moved=normRec(Object.assign(JSON.parse(JSON.stringify(r)),{cls:c})),merged=mergeRec(DB.players[moved.id],moved);
+      delete DB.players[r.id];DB.players[merged.id]=merged;DB.cur=merged.id;DB.lastCls=c;saveDB();usePlayer(merged);sfx("good");renderMyClass(t("cls_joined",{c:clsLabel(c)}));renderMenu();}}},
+    field(t("p_cls"),code),tbtn("g",t("cls_join"),null,"submit")));
+  box.append(el('p',{className:'p muted'},t("cls_send_note")));
+  const fin=el('input',{type:'file',accept:'.json,application/json',hidden:true,on:{change:async()=>{const f=fin.files[0];fin.value="";if(!f)return;let k=-1;
+    try{k=readPlayersFile(JSON.parse(await f.text()));}catch(e){}if(k===-2)return renderMyClass(t("file_tamper"),true);if(k<0)return renderMyClass(t("file_bad"),true);
+    const mine=DB.players[r.id];if(mine)usePlayer(mine);sfx("good");renderMyClass(mine?t("cls_loaded"):t("cls_loaded_other"));renderMenu();}}});
+  box.append(el('div',{className:'cta'},tbtn("y",t("cls_send"),()=>{saveCur();playersFile([curRec()],`parcelas_${r.ini}_${r.cls||'sin-clase'}_${dstr(new Date())}.json`);sfx("good");renderMyClass(t("cls_sent"));}),
+    tbtn("b",t("cls_load"),()=>fin.click()),fin,tbtn("",t("close"),()=>{$("myclass").hidden=true;})));
+  if(msg)box.append(el('p',{className:'tmsg'+(bad?' bad':'')},msg));}
+
+/* ---------- panel de maestros ---------- */
+let TS=null,TVIEW='login',TF='*',TQ=null,TNEXT=null,TMSG=null;const TARM={};
+const isAdm=()=>!!(TS&&TS.role==='admin');
+const curT=()=>TS&&TS.role==='teacher'?DB.teachers.find(x=>x.id===TS.tid)||null:null;
+function myClasses(){if(isAdm())return allClasses();const me=curT();return me?me.classes.map(c=>({...c,owner:me})):[];}
+function myStudents(all){const codes=myClasses().map(c=>c.code),list=Object.values(DB.players).filter(p=>isAdm()||(p.cls&&codes.includes(p.cls)));
+  list.sort((a,b)=>(a.cls||"").localeCompare(b.cls||"")||a.ini.localeCompare(b.ini));return all?list:list.filter(p=>TF==='*'||(TF==='-'?!p.cls:p.cls===TF));}
+function armBtn(key,fn){const b=tbtn('r sm',TARM[key]?t('del_sure'):t('del'),async()=>{if(!TARM[key]){TARM[key]=1;b.textContent=t('del_sure');sfx('bad');return;}delete TARM[key];b.disabled=true;await fn();sfx('remove');});return b;}
+function tGo(v,msg){TVIEW=v;if(msg!==undefined)TMSG=msg;renderTeacher();}
+function openTeacher(){$("teach").hidden=false;TVIEW=TS?'panel':'login';TMSG=canCrypto()?null:[t('t_no_crypto'),false];renderTeacher();}
+function closeTeacher(){$("teach").hidden=true;TS=null;TVIEW='login';for(const k in TARM)delete TARM[k];renderMenu();}
+function renderTeacher(){const box=$("tBody");box.innerHTML="";box.append(el('h2',{},t("t_title")));
+  if(TMSG){box.append(el('p',{className:'tmsg'+(TMSG[1]?'':' bad')},TMSG[0]));TMSG=null;}
+  ({login:vLogin,adult:vAdult,create:vCreate,forgot:vForgot,panel:vPanel}[TVIEW]||vLogin)(box);
+  box.append(el('div',{className:'cta'},tbtn('',t('close'),closeTeacher)));}
+function adult(next){TQ={x:213+rnd(277),y:23+rnd(27)};TNEXT=next;tGo('adult');}
+function vLogin(box){const T=DB.teachers;
+  box.append(el('p',{className:'p muted'},T.length?t('t_login_note'):t('t_none')));
+  const sel=el('select',{className:'inp'},T.map(tc=>el('option',{value:tc.id},tc.name||'—'))),pw=focusSoon(el('input',{className:'inp',type:'password',autocomplete:'current-password'}));
+  box.append(el('form',{className:'tform',on:{submit:async e=>{e.preventDefault();const v=pw.value;if(!v)return;const tc=T.find(x=>x.id===sel.value);
+      if(tc&&await checkPw(tc,v)){TS={role:'teacher',tid:tc.id};TF='*';sfx('good');return tGo('panel');}
+      if(await isAdminPw(v)){TS={role:'admin'};TF='*';sfx('good');return tGo('panel');}
+      sfx('bad');tGo('login',[t('bad_pass'),false]);}}},
+    T.length?field(t('t_who'),sel):null,field(t('t_pw'),pw),tbtn('g',t('p_enter'),null,'submit')));
+  box.append(el('div',{className:'prow'},tbtn('b',t('t_new'),()=>adult('create')),T.length?tbtn('',t('t_forgot'),()=>adult('forgot')):null));}
+function vAdult(box){const inp=focusSoon(el('input',{className:'inp',inputMode:'numeric',autocomplete:'off'}));
+  box.append(el('form',{className:'tform',on:{submit:e=>{e.preventDefault();if(Number(inp.value.replace(/\D/g,''))===TQ.x*TQ.y){sfx('good');tGo(TNEXT);}else{sfx('bad');tGo('adult',[t('t_adult_bad'),false]);}}}},
+    field(t('t_adult',{q:`${TQ.x} × ${TQ.y}`}),inp),tbtn('g',t('continue'),null,'submit')),el('div',{className:'prow'},tbtn('',t('back'),()=>tGo('login'))));}
+const pwPair=()=>[el('input',{className:'inp',type:'password',autocomplete:'new-password'}),el('input',{className:'inp',type:'password',autocomplete:'new-password'})];
+const pwCheck=(a,b)=>a.length<4?t('t_pw_short'):a!==b?t('t_pw_diff'):null;
+function vCreate(box){const name=focusSoon(el('input',{className:'inp',maxLength:30,autocomplete:'off'})),[p1,p2]=pwPair();
+  box.append(el('form',{className:'tform',on:{submit:async e=>{e.preventDefault();const n=name.value.trim().slice(0,30);if(!n){name.focus();return;}const bad=pwCheck(p1.value,p2.value);if(bad){sfx('bad');return tGo('create',[bad,false]);}
+      if(!canCrypto())return tGo('create',[t('t_no_crypto'),false]);const id='t'+Date.now().toString(36)+rnd(1296).toString(36);
+      DB.teachers.push(Object.assign({id,name:n,classes:[]},await makePw(p1.value)));saveDB();TS={role:'teacher',tid:id};TF='*';sfx('good');tGo('panel',[t('t_welcome',{n}),true]);}}},
+    field(t('t_name'),name),field(t('t_pw'),p1),field(t('t_pw2'),p2),tbtn('g',t('t_create'),null,'submit')),el('div',{className:'prow'},tbtn('',t('back'),()=>tGo('login'))));}
+function vForgot(box){const T=DB.teachers,sel=el('select',{className:'inp'},T.map(tc=>el('option',{value:tc.id},tc.name||'—'))),[p1,p2]=pwPair();focusSoon(p1);
+  box.append(el('p',{className:'p muted'},t('t_forgot_note')),el('form',{className:'tform',on:{submit:async e=>{e.preventDefault();const bad=pwCheck(p1.value,p2.value);if(bad){sfx('bad');return tGo('forgot',[bad,false]);}
+      const tc=T.find(x=>x.id===sel.value);if(!tc)return;Object.assign(tc,await makePw(p1.value));saveDB();sfx('good');tGo('login',[t('t_pw_reset'),true]);}}},
+    field(t('t_who'),sel),field(t('t_pw'),p1),field(t('t_pw2'),p2),tbtn('g',t('t_save'),null,'submit')),el('div',{className:'prow'},tbtn('',t('back'),()=>tGo('login'))));}
+const lastDay=ms=>ms?new Date(ms).toLocaleDateString(lang==='en'?'en-US':'es-ES',{day:'numeric',month:'short'}):'—';
+const levelsWon=p=>Object.keys(p.stars).filter(k=>p.stars[k]).length, starsSum=p=>Object.values(p.stars).reduce((a,b)=>a+b,0);
+function vPanel(box){const me=curT();if(!me&&!isAdm()){TS=null;return vLogin(box);}
+  const adm=isAdm(),cls=myClasses(),all=Object.values(DB.players);
+  box.append(el('div',{className:'prow tbar'},el('b',{},adm?t('t_admin'):t('t_hello',{n:me.name})),tbtn('',t('t_logout'),()=>{TS=null;tGo('login');})));
+  box.append(el('p',{className:'p muted'},t('t_help')));
+  box.append(el('h3',{},adm?t('t_allclasses'):t('t_classes')));
+  const ctb=el('tbody');for(const c of cls)ctb.append(el('tr',{},el('td',{},c.name||'—'),el('td',{className:'code'},c.code),el('td',{className:'r'},all.filter(p=>p.cls===c.code).length),adm?el('td',{},c.owner.name):null,
+    el('td',{className:'r'},armBtn('c'+c.code,()=>{c.owner.classes=c.owner.classes.filter(x=>x.code!==c.code);saveDB();if(TF===c.code)TF='*';tGo('panel',[t('t_cls_gone',{c:c.code}),true]);}))));
+  if(!cls.length)ctb.append(el('tr',{},el('td',{colSpan:5,className:'muted'},adm?t('t_no_cls_adm'):t('t_no_cls'))));
+  box.append(el('div',{className:'twrap'},el('table',{className:'tt'},el('thead',{},el('tr',{},el('th',{},t('t_cls_name')),el('th',{},t('t_cls_code')),el('th',{className:'r'},t('t_cls_n')),adm?el('th',{},t('t_cls_owner')):null,el('th',{}))),ctb)));
+  if(me){const inp=el('input',{className:'inp',maxLength:30,placeholder:t('t_cls_ph'),autocomplete:'off'});
+    box.append(el('form',{className:'prow',on:{submit:e=>{e.preventDefault();const name=inp.value.trim().slice(0,30)||`${t('my_class')} ${me.classes.length+1}`,code=newClsCode();
+      me.classes.push({code,name});saveDB();sfx('good');tGo('panel',[t('t_cls_made',{c:code,n:name}),true]);}}},inp,tbtn('g',t('t_cls_new'),null,'submit')));}
+  box.append(el('h3',{},t('t_students')));
+  const fsel=el('select',{className:'inp',on:{change:()=>{TF=fsel.value;tGo('panel');}}},el('option',{value:'*'},t('t_filter_all')),cls.map(c=>el('option',{value:c.code},`${c.name} · ${c.code}`)),adm?el('option',{value:'-'},t('t_nocls')):null);
+  fsel.value=[...fsel.options].some(o=>o.value===TF)?TF:'*';
+  const fin=el('input',{type:'file',accept:'.json,application/json',multiple:true,hidden:true,on:{change:async()=>{const r=await readFiles([...fin.files]);fin.value='';
+    const msg=[t('t_loaded',{n:r.n}),r.tam?t('t_tamper_n',{n:r.tam}):'',r.bad?t('t_bad_n',{n:r.bad}):''].filter(Boolean).join(' ');sfx(r.n&&!r.bad&&!r.tam?'good':'bad');tGo('panel',[msg,!r.bad&&!r.tam]);}}});
+  const list=myStudents(false);
+  box.append(el('div',{className:'prow'},fsel,tbtn('b',t('t_load'),()=>fin.click()),fin,tbtn('',t('t_csv'),()=>csvFile(list)),tbtn('',t('t_backup'),()=>playersFile(myStudents(true),`parcelas_copia_${dstr(new Date())}.json`))));
+  const stb=el('tbody');for(const p of list)stb.append(el('tr',{},el('td',{className:'ini'},p.ini),el('td',{className:'code'},p.cls||'—'),
+      el('td',{className:'r'},`${levelsWon(p)}/75`),el('td',{className:'r'},'★ '+starsSum(p)),el('td',{className:'r'},`${p.album.length}/${ALBUM_ALL.length}`),
+      el('td',{className:'r'},p.hints),el('td',{className:'r'},p.errors),el('td',{},hardNums(p).join(', ')||'—'),el('td',{className:'r'},lastDay(p.at)),
+      el('td',{className:'r'},armBtn('p'+p.id,()=>{delete DB.players[p.id];if(DB.cur===p.id){DB.cur=null;usePlayer(DB.guest);}saveDB();tGo('panel',[t('deleted',{ini:p.ini}),true]);}))));
+  if(!list.length)stb.append(el('tr',{},el('td',{colSpan:10,className:'muted'},t('t_no_students'))));
+  box.append(el('div',{className:'twrap'},el('table',{className:'tt'},el('thead',{},el('tr',{},[t('t_ini'),t('t_cls_code'),t('t_levels'),t('t_stars'),t('album'),t('t_hints'),t('t_errors'),t('t_hard'),t('t_last'),''].map((h,i)=>el('th',{className:i>=2&&i<7||i===8?'r':''},h)))),stb)));
+  box.append(el('p',{className:'p muted'},t('t_hard_note')));
+  if(adm){box.append(el('h3',{},t('t_teachers')));const ttb=el('tbody');
+    for(const tc of DB.teachers)ttb.append(el('tr',{},el('td',{},tc.name||'—'),el('td',{className:'r'},tc.classes.length),el('td',{className:'r'},armBtn('t'+tc.id,()=>{DB.teachers=DB.teachers.filter(x=>x!==tc);saveDB();tGo('panel',[t('t_teacher_gone',{n:tc.name}),true]);}))));
+    if(!DB.teachers.length)ttb.append(el('tr',{},el('td',{colSpan:3,className:'muted'},t('t_none'))));
+    box.append(el('div',{className:'twrap'},el('table',{className:'tt'},el('thead',{},el('tr',{},el('th',{},t('t_name')),el('th',{className:'r'},t('t_classes')),el('th',{}))),ttb)));}}
+function csvFile(list){const esc=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const head=[t('t_ini'),t('t_cls_code'),t('t_cls_name'),t('t_levels'),t('t_stars'),t('album'),t('t_wins'),t('t_hints'),t('t_errors'),t('t_hard'),t('t_minutes'),t('t_last')];
+  const rows=list.map(p=>[p.ini,p.cls||'',p.cls?(allClasses().find(c=>c.code===p.cls)||{}).name||'':'',levelsWon(p),starsSum(p),p.album.length,p.wins,p.hints,p.errors,hardNums(p,5).join('; '),Math.round(p.secs/60),p.at?dstr(new Date(p.at)):'']);
+  download(`parcelas_${safeName(TF==='*'?'alumnos':TF)}_${dstr(new Date())}.csv`,'\ufeff'+[head,...rows].map(r=>r.map(esc).join(',')).join('\n'),'text/csv');sfx('good');}
+
 
 /* ---------------- cultivos ---------------- */
 const CROP_COLORS=["#F28C28","#E8423A","#F5C928","#F08A1C","#7E4BB0","#E83A5A","#FFD02A","#9FD86A","#E53B2F","#3E9C45","#7CCB4A"];
@@ -762,7 +1003,7 @@ function place(r){
   S.plots=S.plots.filter(p=>!overlaps(p,r));
   const p=makePlot(r); S.plots.push(p);
   if(p.ok){sfx("good");if(p.k!==undefined)S.sel=p.k;}
-  else{S.errors++;sfx("bad");toast(t("badToast",{why:judge(r).why}));if(p.k!==undefined)S.sel=p.k;}
+  else{S.errors++;{const j=judge(r);if(j.n)recMiss(j.n,r.h,r.w);}sfx("bad");toast(t("badToast",{why:judge(r).why}));if(p.k!==undefined)S.sel=p.k;}
   refresh();
 }
 function refresh(){
@@ -852,18 +1093,18 @@ function harvestFX(good,done){
 }
 function winGame(good){
   S.won=true; S.tEnd=performance.now();
-  const st=starsFor(), key=S.d+"-"+S.l; if(!S.variant&&(stars[key]||0)<st){stars[key]=st;store.set("stars2",stars);}
+  const st=starsFor(), key=S.d+"-"+S.l; if(!S.variant&&(stars[key]||0)<st){stars[key]=st;}
   S.plants.forEach(pl=>{pl.t0=Math.min(pl.t0,performance.now()/1000-GROW*1.2);});
   S.chickens.forEach(c=>{if(c.type==='farmer')c.wave=3.5;else c.happy=3.5;});(S.tractors||[]).forEach(t=>t.happy=3);
   sfx("good");
   // álbum
   const fresh=[]; good.forEach(p=>{const k=p.h+"x"+p.w;if(ALBUM_ALL.includes(k)&&!album.has(k)&&!fresh.includes(k))fresh.push(k);});
-  fresh.forEach(k=>album.add(k)); store.set("album",[...album]);
+  fresh.forEach(k=>album.add(k)); recWin((S.tEnd-S.startedAt)/1000,S.hints,S.errors); saveCur();
   // mundo completado
-  let worldNow=null; if(!S.variant){const all=DIFFS[S.d].levels.every((_,i)=>stars[S.d+"-"+i]); if(all&&!worldDone[S.d]){worldDone[S.d]=1;store.set("worldDone",worldDone);worldNow=S.d;}}
+  let worldNow=null; if(!S.variant){const all=DIFFS[S.d].levels.every((_,i)=>stars[S.d+"-"+i]); if(all&&!worldDone[S.d]){worldDone[S.d]=1;saveCur();worldNow=S.d;}}
   const harvested=good.reduce((a,p)=>a+p.w*p.h,0);
   setTimeout(()=>harvestFX(good,()=>{
-    barnTotal+=harvested; store.set("barn",barnTotal); $("barnCount").textContent=barnTotal;
+    barnTotal+=harvested; saveCur(); $("barnCount").textContent=barnTotal;
     confetti(); sfx("win");
     $("winTitle").textContent=T[lang].winTitles[st-1];
     $("perfect").hidden=st<3; $("perfect").textContent=t("perfect");
@@ -1039,7 +1280,7 @@ addEventListener("keydown",e=>{idlePing();
   if(e.key.toLowerCase()==="z")undo();if(e.key.toLowerCase()==="h")useHint();});
 function undo(){pick=null;hideGhost();if(!S.hist.length||S.won)return;S.plots.forEach(removePlot);S.plots=S.hist.pop();S.plots.forEach(attachPlot);sfx("remove");refresh();}
 
-function closeOverlay(o){o.hidden=true;}
+function closeOverlay(o){if(o.id==="teach")closeTeacher();else o.hidden=true;}
 function idlePing(){}
 /* ---------------- sonido ---------------- */
 let AC=null;function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}else if(AC.state==="suspended")AC.resume();syncMusic();}
@@ -1146,7 +1387,7 @@ menuL=firstOpen(menuD);
 const TROPHY=`<svg class="tro" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H4v1a4 4 0 0 0 4 4M17 5h3v1a4 4 0 0 1-4 4M10 14h4v3h-4zM8 17h8v4H8z" fill="#FFCC33" stroke="#B9850A" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 function renderMenu(){
   $("logo").innerHTML=`${t("brand")}<small>${t("logoSub")}</small>`;
-  $("foot").innerHTML=t("foot");
+  $("foot").innerHTML=t("foot"); renderPlayer();
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("diffs").innerHTML=DIFFS.map((D,d)=>{const mx=Math.max(...D.levels.map(l=>l[2]));const got=D.levels.filter((_,i)=>stars[d+"-"+i]).length;
     return `<button class="diff" data-d="${d}" aria-pressed="${d===menuD}"><div class="pip">${[0,1,2,3,4].map(i=>`<i class="${i<=d?"on":""}"></i>`).join("")}</div><b>${T[lang].diff[d]}</b><span>${D.levels[0][0]}×${D.levels[0][1]} – ${D.levels.at(-1)[0]}×${D.levels.at(-1)[1]}<br>${t("upTo",{n:mx})}</span><span>${worldDone[d]?TROPHY:""} ${got}/${NL}</span></button>`;}).join("");
@@ -1182,6 +1423,7 @@ $("sndBtn").onclick=()=>{audio();sound=!sound;store.set("sound",sound);sndIcon()
 $("musBtn").onclick=()=>{audio();music=!music;store.set("music",music);musicIcon();syncMusic();};
 $("playBtn").onclick=()=>{audio();sfx("good");startLevel(menuD,menuL);};
 $("gfxBtn").onclick=()=>{gfx={auto:"hi",hi:"lo",lo:"auto"}[gfx];store.set("gfx",gfx);LITE=gfx==="lo";applyGfx();sfx("tick");renderMenu();};
+$("teachBtn").onclick=()=>{audio();openTeacher();};
 $("howBtn").onclick=()=>{audio();sfx("good");tutoForce=true;startLevel(0,0);};
 $("resumeBtn").onclick=()=>{$("menu").hidden=true;};
 $("menuBtn").onclick=openMenu; $("winMenuBtn").onclick=()=>{$("win").hidden=true;openMenu();};
