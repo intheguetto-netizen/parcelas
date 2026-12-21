@@ -43,6 +43,16 @@ CHROME=/usr/bin/google-chrome python3 tests/smoke.py
 
 Todo el juego está en `index.html`. Los detalles técnicos están en [`CLAUDE.md`](CLAUDE.md). `vendor/three.min.js` es [three.js](https://threejs.org) r128 (licencia MIT). En `extras/` está el primer prototipo, Arraybán.
 
+## Mejoras / Roadmap
+
+El plan de mejoras para CUE SF está en [`MEJORAS.md`](MEJORAS.md). / *The improvement plan for CUE SF is in `MEJORAS.md` (Spanish).*
+
+## Licencia / License
+
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): puedes compartirlo y adaptarlo citando al autor, sin fines comerciales. three.js (`vendor/`) sigue con su licencia MIT. Ver [`LICENSE`](LICENSE).
+
+*You may share and adapt it with credit, for non-commercial purposes. three.js keeps its MIT license.*
+
 ## Autor / Author
 
 Creado por Xavi, maestro en San Francisco, con la ayuda de Claude. / *Made by Xavi, a teacher in San Francisco, with help from Claude.*

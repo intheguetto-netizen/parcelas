@@ -7,6 +7,7 @@ Juego de matemáticas para practicar arrays de multiplicación (filas × columna
 - Todo el juego está en `index.html` (lo sirve **GitHub Pages** desde `main`, carpeta raíz). No hay build: se edita directamente.
 - `vendor/three.min.js` es three.js r128 (licencia MIT en `vendor/three-LICENSE.txt`). Se carga primero la copia local y, si falta (por ejemplo, al publicar solo `index.html` como artifact de claude.ai), la de cdnjs.
 - Después de cada cambio: `CHROME=/usr/bin/google-chrome python3 tests/smoke.py` (necesita `pip install playwright`). Con `SHOTS=/carpeta` guarda capturas. No necesita internet.
+- Licencia del juego: **CC BY-NC 4.0** (`LICENSE`); three.js sigue con MIT. El plan de mejoras está en `MEJORAS.md`.
 - `extras/arraban-sokoban.html` es el primer prototipo (Sokoban de cubos); no forma parte del juego.
 
 ## Idea del juego
